@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Enneagram Kişilik Testi (Riso-Hudson Çerçevesi)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f6f8;
+      color: #18202c;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 52px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #dde2e9;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: #526071; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #dde2e9;
+      color: #526071;
+      font-variant-numeric: tabular-nums;
+    }
+    .tip {
+      background: #eef4fa;
+      border: 1px solid #cddff2;
+      color: #1e3a5f;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .stage-banner {
+      background: #ffffff;
+      border: 1px solid #dde2e9;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+    }
+    .stage-banner .st-title { font-size: 14px; font-weight: 700; color: #18202c; margin: 0 0 3px; }
+    .stage-banner .st-desc { font-size: 12.5px; color: #526071; margin: 0; }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #526071;
+      margin-bottom: 6px;
+    }
+    .progress-row strong { color: #18202c; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e7ee;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dde2e9;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card.missing {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #edf1f7;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .q-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #18202c;
+    }
+    .analogy {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 0 0 14px 34px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .analogy strong { color: #334155; }
+    @media (max-width: 520px) {
+      .analogy { margin-left: 0; }
+    }
+    .tri-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .tri-btn {
+      appearance: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid #d5dce5;
+      background: #f8fafc;
+      color: #18202c;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .tri-btn:hover { border-color: #2563eb; background: #f1f6ff; }
+    .tri-key {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .tri-main { display: block; font-weight: 600; margin-bottom: 3px; }
+    .tri-sub { display: block; font-size: 12.5px; color: #526071; }
+    .tri-btn[aria-checked="true"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .tri-btn[aria-checked="true"] .tri-sub { color: #e2ecff; }
+    .tri-btn[aria-checked="true"] .tri-key {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #2563eb;
+    }
+
+    .scale-opts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 540px) {
+      .scale-opts { grid-template-columns: repeat(2, 1fr); }
+    }
+    .scale-btn {
+      appearance: none;
+      border: 1.5px solid #d5dce5;
+      background: #f8fafc;
+      color: #18202c;
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .scale-btn:hover { border-color: #2563eb; background: #f1f6ff; }
+    .scale-btn[aria-checked="true"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .alert {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert.show { display: block; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      appearance: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #ffffff; color: #18202c; border-color: #cfd7e3; }
+    .btn-secondary:hover { border-color: #2563eb; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; transition: all 0.2s; }
+    .dot.active { width: 20px; background: #2563eb; }
+    .hidden { display: none !important; }
+
+    /* Doğrulama adımı */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 620px) {
+      .verify-grid { grid-template-columns: 1fr; }
+    }
+    .verify-card {
+      text-align: left;
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .verify-card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+    }
+    .verify-card .v-head { font-size: 16px; font-weight: 700; color: #18202c; }
+    .verify-card .v-sub { font-size: 12px; font-weight: 600; color: #2563eb; }
+    .verify-card .v-body { font-size: 13.5px; color: #334155; }
+    .verify-card .v-meta {
+      font-size: 12.5px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    /* Sonuç ekranı */
+    .res-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #edf1f7;
+      color: #334155;
+    }
+    .code-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .code { font-size: 32px; font-weight: 800; color: #2563eb; margin: 0; letter-spacing: -0.02em; }
+    .title { font-size: 20px; font-weight: 700; color: #18202c; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; }
+    .copy-ok { display: none; margin-top: 10px; font-size: 13px; font-weight: 600; color: #15803d; }
+    .copy-ok.show { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #18202c; }
+    .muted-p { margin: 0; font-size: 13.5px; color: #475569; }
+    .score-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+    .score-row:last-child { margin-bottom: 0; }
+    .score-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .score-bar-in {
+      height: 100%;
+      border-radius: 999px;
+      background: #64748b;
+    }
+    .score-bar-in.top { background: #2563eb; }
+    .score-bar-in.wing { background: #0891b2; }
+    .source-note {
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      margin-top: 16px;
+    }
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #18202c;
+      background: #f8fafc;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Enneagram Kişilik Testi</h1>
+        <p class="sub">27 soru + son doğrulama · Riso-Hudson (Enneagram Institute) çerçevesi</p>
+      </div>
+      <div id="badge" class="badge">0 / 27 yanıtlandı</div>
+    </header>
+
+    <!-- TEST EKRANI -->
+    <main id="quiz-view">
+      <div class="tip">
+        <strong>Okuması kolay olsun diye:</strong> Her sorunun altında bir <strong>günlük benzetme</strong> var. "Bazen öyleyim" diye değil, hayatının geneline baktığında <strong>içinden ilk geçen doğal tepki</strong> hangisiyse ona göre yanıtla.
+      </div>
+
+      <div class="progress-row">
+        <strong id="page-ind">Sayfa 1 / 6</strong>
+        <span id="pct-ind">%0 tamamlandı</span>
+      </div>
+      <div class="bar-track"><div id="bar-fill" class="bar-fill"></div></div>
+
+      <div id="stage-banner" class="stage-banner">
+        <p id="stage-title" class="st-title"></p>
+        <p id="stage-desc" class="st-desc"></p>
+      </div>
+
+      <div id="q-list"></div>
+
+      <div id="missing-alert" class="alert">
+        Devam etmek için bu sayfadaki tüm soruları yanıtla. Eksik olanlar turuncu çerçeveyle gösterildi.
+      </div>
+
+      <div class="nav">
+        <button id="btn-prev" class="btn btn-secondary" type="button">Önceki</button>
+        <div id="dots" class="dots" aria-hidden="true"></div>
+        <button id="btn-next" class="btn btn-primary" type="button">Sonraki</button>
+      </div>
+    </main>
+
+    <!-- SON DOĞRULAMA EKRANI (EN YAKIN 2 TİP) -->
+    <section id="verify-view" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:19px;">Son Adım: Hangisinin iç sesi seni daha iyi anlatıyor?</h2>
+        <p class="muted-p">
+          Yanıtlarına göre en çok öne çıkan <strong>iki profil</strong> aşağıda. Enneagram'da dışarıdan benzer görünen iki tipin içindeki asıl neden farklıdır. İkisini oku ve "evet, benim asıl meselem bu" dediğin kartı seç:
+        </p>
+        <div id="verify-cards" class="verify-grid"></div>
+        <div style="margin-top:16px;">
+          <button id="btn-back-to-quiz" class="btn btn-secondary btn-sm" type="button">Sorulara Geri Dön</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SONUÇ EKRANI -->
+    <section id="result-view" class="hidden">
+      <div class="card">
+        <div class="res-top">
+          <div>
+            <div class="tags">
+              <span id="res-center" class="tag"></span>
+              <span id="res-horney" class="tag"></span>
+              <span id="res-harmonic" class="tag"></span>
+            </div>
+            <div class="code-row">
+              <h2 id="res-code" class="code"></h2>
+              <span id="res-title" class="title"></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-copy" class="btn btn-primary btn-sm" type="button">Sonucu Kopyala</button>
+            <button id="btn-restart" class="btn btn-secondary btn-sm" type="button">Yeniden Çöz</button>
+          </div>
+        </div>
+        <p id="res-summary" style="margin: 8px 0 0; font-size: 14px;"></p>
+        <div id="copy-ok" class="copy-ok">Sonuç kopyalandı; sohbete veya WhatsApp'a yapıştırabilirsin.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h3>Temel Arzu (Seni ileri iten şey)</h3>
+          <p id="res-desire" class="muted-p"></p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>Temel Korku (Kaçınmaya çalıştığın şey)</h3>
+          <p id="res-fear" class="muted-p"></p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h3 id="res-stress-head"></h3>
+          <p id="res-stress-desc" class="muted-p"></p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 id="res-growth-head"></h3>
+          <p id="res-growth-desc" class="muted-p"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="res-wing-head"></h3>
+        <p id="res-wing-desc" class="muted-p"></p>
+      </div>
+
+      <div class="card">
+        <h3>9 Tip Puan Dağılımı</h3>
+        <p class="muted-p" style="margin-bottom:14px;">Mavi: ana tipin · Turkuaz: baskın kanadın (komşu tip). Diğer yüksek puanlar sendeki ikincil eğilimleri gösterir.</p>
+        <div id="all-scores"></div>
+      </div>
+
+      <div class="card">
+        <h3>Paylaşmak İçin Özet</h3>
+        <textarea id="res-plain" rows="7" readonly></textarea>
+        <p class="source-note">
+          Kaynak çerçevesi: Don Richard Riso ve Russ Hudson, <em>The Wisdom of the Enneagram</em> / The Enneagram Institute (3 Merkez, Horney Sosyal Stilleri, Harmonik Başa Çıkma Grupları, Temel Korku-Arzu ve Stres-Gelişim Okları).
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // KAYNAK: Don Riso & Russ Hudson (The Enneagram Institute / The Wisdom of the Enneagram)
+    // Aşama 1 (9 soru, 3'lü seçim):
+    //   S1-S3: 3 Merkez (İçgüdü 8-9-1, Duygu 2-3-4, Zihin 5-6-7)
+    //   S4-S6: Horney Sosyal Stilleri (İddialı 3-7-8, Görev/Uyumlu 1-2-6, Çekilen 4-5-9)
+    //   S7-S9: Harmonik Gruplar / Sorun Tepkisi (Yetkinlik 1-3-5, Pozitif 2-7-9, Tepkisel 4-6-8)
+    // Aşama 2 (18 soru, 4'lü net ölçek):
+    //   Her tip (1..9) için 2 soru: 1 Temel Arzu/Motivasyon + 1 Temel Korku/Kaçınma, her biri günlük benzetmeli.
+
+    const TRI_QUESTIONS = [
+      // SAYFA 1: 3 MERKEZ (S1-S3) + HORNEY BAŞLANGIÇ (S4-S5)
+      {
+        id: "T1",
+        stage: 1,
+        prompt: "Beklenmedik bir sorun çıktığında sende ilk uyanan his hangisine daha yakındır?",
+        analogy: "Benzetme: Araba yolda aniden bozulduğunda ilk saniyede içinin verdiği o otomatik tepkiyi düşün.",
+        options: [
+          { key: "A", types: [8, 9, 1], main: "Bedenimde bir gerilim veya öfke/rahatsızlık hissederim", sub: "Ya hemen müdahale edip düzeltmek isterim ya da huzurum bozulduğu için içten içe gerilirim." },
+          { key: "B", types: [2, 3, 4], main: "Bunun insanlar ve kendi değerim/görünümüm üzerindeki etkisini düşünürüm", sub: "Başkaları ne hisseder, beni nasıl görür, bu durumda nasıl bir izlenim bırakırım sorusu öne çıkar." },
+          { key: "C", types: [5, 6, 7], main: "Zihnim hızla senaryolar ve kaçış/çözüm planları üretmeye başlar", sub: "Hemen 'ne olabilir, en güvenli yol ne, buradan nasıl çıkarım' diye kafamda tarama yaparım." }
+        ]
+      },
+      {
+        id: "T2",
+        stage: 1,
+        prompt: "Hayatta bir şeyleri ters yaptığını hissettiğinde seni en çok rahatsız eden iç duygu hangisidir?",
+        analogy: "Benzetme: Gecenin sessizliğinde kafanı yastığa koyduğunda en sık geri dönen o tatsız his.",
+        options: [
+          { key: "A", types: [8, 9, 1], main: "Haksızlık, düzen bozulması veya sınırlarımın çiğnenmesi duygusu", sub: "İçimde 'böyle olmamalıydı' diyen güçlü bir direnç veya bastırılmış bir kızgınlık oluşur." },
+          { key: "B", types: [2, 3, 4], main: "Yetersiz, değersiz, sevilmeyen veya yanlış anlaşılan biri olma hissi", sub: "Başkalarının gözündeki yerim veya kendimi ne kadar değerli hissettiğim zedelenir." },
+          { key: "C", types: [5, 6, 7], main: "Hazırlıksız yakalanma, güvensizlik veya köşeye sıkışma kaygısı", sub: "Önümü göremediğimde ya da seçeneklerim tükendiğinde içimde huzursuz bir tedirginlik başlar." }
+        ]
+      },
+      {
+        id: "T3",
+        stage: 1,
+        prompt: "Yeni bir ortama girdiğinde farkında olmadan ilk neyi tararsın?",
+        analogy: "Benzetme: İlk kez girdiğin bir odada gözünün ve aklının otomatik olarak kilitlendiği nokta.",
+        options: [
+          { key: "A", types: [8, 9, 1], main: "Ortamdaki güç dengesini, düzeni veya gerginlik olup olmadığını", sub: "Kim kime baskı kuruyor, ortam rahat mı yoksa bir aksaklık mı var diye anında sezerim." },
+          { key: "B", types: [2, 3, 4], main: "İnsanların ruh halini, kimin kime yakın olduğunu ve benim oradaki yerimi", sub: "İnsanlar beni nasıl karşıladı, kimin neye ihtiyacı var, ortama nasıl uyum sağlarım diye bakarım." },
+          { key: "C", types: [5, 6, 7], main: "Ortamın mantığını, ne kadar güvenli/ilginç olduğunu ve nasıl işlediğini", sub: "Burada kurallar ne, ne öğrenebilirim, dikkat etmem gereken bir şey var mı diye gözlemlerim." }
+        ]
+      },
+      {
+        id: "T4",
+        stage: 1,
+        prompt: "Bir şeye gerçekten ihtiyacın olduğunda (zaman, destek, hak, fırsat) nasıl hareket edersin?",
+        analogy: "Benzetme: Kalabalık bir lokantada siparişin unutulduğunda doğal refleksin hangisidir?",
+        options: [
+          { key: "A", types: [3, 7, 8], main: "Doğrudan öne çıkar, söyler ve işin yürümesini sağlarım", sub: "Beklemek yerine inisiyatif alırım; istediğimi elde etmek için doğrudan harekete geçerim." },
+          { key: "B", types: [1, 2, 6], main: "Doğru olanı, kuralı veya karşı tarafın durumunu gözeterek uygun yoldan ilerlerim", sub: "Kaba durmadan, sorumluluk ve nezaket çerçevesinde hakkımı veya ihtiyacımı dile getiririm." },
+          { key: "C", types: [4, 5, 9], main: "Önce geri çekilip beklerim; çoğu zaman kendi başıma halletmeyi seçerim", sub: "İnsanları zorlamak ya da öne fırlamak bana doğal gelmez; mesafemi korurum." }
+        ]
+      },
+      {
+        id: "T5",
+        stage: 1,
+        prompt: "Yoğun bir grup veya aile ortamında gerilim ya da kalabalık arttığında ne yaparsın?",
+        analogy: "Benzetme: Bir odada herkes aynı anda yüksek sesle konuşmaya başladığında senin konumun neresi olur?",
+        options: [
+          { key: "A", types: [3, 7, 8], main: "Sesi biraz daha yükseltip yönü belirleyen ya da havayı değiştiren kişi olurum", sub: "Geriye düşmek yerine ortamın merkezinde kalır, akışı etkilemeye çalışırım." },
+          { key: "B", types: [1, 2, 6], main: "Üzerime düşen görevi yapıp ortalığı toparlamaya veya insanları dengelemeye çalışırım", sub: "'Burada doğru olan ne, kime destek lazım, neye dikkat etmeliyiz' diye sorumluluk alırım." },
+          { key: "C", types: [4, 5, 9], main: "Zihnen veya fiziken biraz kenara çekilir, kendi iç alanıma sığınırım", sub: "Kalabalığın tam ortasında kalmak enerjimi tüketir; sessizce izlemek bana daha iyi gelir." }
+        ]
+      },
+
+      // SAYFA 2: HORNEY SON (S6) + HARMONİK GRUPLAR (S7-S9)
+      {
+        id: "T6",
+        stage: 1,
+        prompt: "Günlük hayatında kararlarını en çok hangi pusula yönlendirir?",
+        analogy: "Benzetme: Bir yol ayrımına geldiğinde elini attığın ilk pusula.",
+        options: [
+          { key: "A", types: [3, 7, 8], main: "İleri gitme ve sonuç alma pusulası", sub: "Hedefe ulaşmak, yeni kapılar açmak veya kontrolü elde tutmak için adım atarım." },
+          { key: "B", types: [1, 2, 6], main: "Sorumluluk ve 'doğru olanı yapma' pusulası", sub: "Kendi isteklerimden önce verilen sözleri, kuralları, sevdiklerimi veya güvenliği gözetirim." },
+          { key: "C", types: [4, 5, 9], main: "İç alanımı ve kendi ritmimi koruma pusulası", sub: "Dış dünyanın gürültüsüne kapılmadan kendi iç dünyamla uyumlu kalmaya çalışırım." }
+        ]
+      },
+      {
+        id: "T7",
+        stage: 1,
+        prompt: "Önemli bir planın son anda suya düştü ve hayal kırıklığı yaşadın. İlk tepkin hangisi olur?",
+        analogy: "Benzetme: Aylardır beklediğin bir seyahat veya anlaşma son gün iptal edildiğinde ilk bir saatin nasıl geçer?",
+        options: [
+          { key: "A", types: [2, 7, 9], main: "İyi tarafından bakmaya çalışırım; 'bunda da bir hayır vardır' der, havayı yumuşatırım", sub: "Ağır ve karanlık duyguda uzun süre kalmak istemem; morali ve rahatlığı çabuk toparlarım." },
+          { key: "B", types: [1, 3, 5], main: "Duyguyu bir kenara bırakır, soğukkanlı biçimde 'şimdi ne yapacağız' diye çözüm çıkarırım", sub: "Sızlanmak zaman kaybıdır; akılcı ve düzenli davranarak zararı en aza indiririm." },
+          { key: "C", types: [4, 6, 8], main: "Yaşanan aksaklığa güçlü tepki veririm ve karşı tarafın da ciddiyeti görmesini isterim", sub: "Üstünü örtmek bana yapmacık gelir; sorun neyse açıkça konuşulmalı ve hissedilmelidir." }
+        ]
+      },
+      {
+        id: "T8",
+        stage: 1,
+        prompt: "Birlikte çalıştığın veya yakın olduğun biri büyük bir hata yaptığında bunu nasıl karşılarsın?",
+        analogy: "Benzetme: Ortak bir işte kritik bir dosya unutulduğunda masadaki tutumun.",
+        options: [
+          { key: "A", types: [2, 7, 9], main: "Ortamı germemeye çalışırım; 'olur böyle şeyler, hallederiz' diyerek rahatlatırım", sub: "İlişkiyi veya huzuru bozmamak benim için hatanın üstüne gitmekten daha önceliklidir." },
+          { key: "B", types: [1, 3, 5], main: "Duygusal tepki vermeden hatanın nedenini bulup sistemli şekilde düzeltmeye odaklanırım", sub: "Kimin ne hissettiğinden çok işin doğru ve temiz biçimde toparlanması önemlidir." },
+          { key: "C", types: [4, 6, 8], main: "Rahatsızlığımı saklamam; bu durumun beni nasıl etkilediğini veya ne kadar riskli olduğunu açıkça söylerim", sub: "Sorun yokmuş gibi davranmak beni daha çok gerer; açık ve gerçek bir konuşma isterim." }
+        ]
+      },
+      {
+        id: "T9",
+        stage: 1,
+        prompt: "Zor bir dönemden geçerken çevrendeki insanlardan en çok ne beklersin?",
+        analogy: "Benzetme: Kötü bir günün akşamında bir arkadaşınla oturduğunda hangisi sana gerçekten iyi gelir?",
+        options: [
+          { key: "A", types: [2, 7, 9], main: "Bana umut vermelerini, havayı hafifletmelerini veya sıcak bir huzur sunmalarını", sub: "Ağır konuşmalar yerine nefes alabileceğim, iyi hissettiren bir ortam ararım." },
+          { key: "B", types: [1, 3, 5], main: "Panik yapmadan sakin kalmalarını ve işe yarar, akılcı bir yol göstermelerini", sub: "Duygusal teselliden çok netlik, düzen ve pratik çözüm bana güven verir." },
+          { key: "C", types: [4, 6, 8], main: "Durumu küçümsememelerini, dürüst olmalarını ve gerçekten yanımda durmalarını", sub: "'Boş ver geçer' denmesi beni sinirlendirir; meselenin ciddiyetini paylaşan gerçek bir tepki isterim." }
+        ]
+      }
+    ];
+
+    // AŞAMA 2: 18 SORU — 9 TİP x 2 (1 Temel Arzu/Motivasyon + 1 Temel Korku/Kaçınma)
+    // Her soru Riso-Hudson'ın resmi Temel Arzu ve Temel Korku tanımlarına birebir dayanır.
+    const TYPE_QUESTIONS = [
+      // SAYFA 3 (S10-S14: Tip 1, 2, 3, 4, 5 — Motivasyon / Arzu)
+      {
+        id: "M1", type: 1, kind: "arzu",
+        prompt: "İçimde sürekli çalışan bir 'daha doğru, daha düzgün olmalı' terazisi var; yapılan bir işte küçük bir kusur bile gözüme hemen batar.",
+        analogy: "Benzetme: Duvarındaki tablo iki santim yamuk dursa, misafirler hiç fark etmese bile kalkıp düzeltmeden rahat edemeyen biri gibi."
+      },
+      {
+        id: "M2", type: 2, kind: "arzu",
+        prompt: "Çevremdeki insanların neye ihtiyacı olduğunu çoğu zaman onlar söylemeden fark eder, elimden geleni yaparak aramızdaki bağı güçlü tutarım.",
+        analogy: "Benzetme: Sofrada kimin suyu bitmiş, kimin morali bozuk ilk fark eden ve kendisi aç kalsa bile önce başkalarını rahat ettiren ev sahibi gibi."
+      },
+      {
+        id: "M3", type: 3, kind: "arzu",
+        prompt: "Girdiğim her işte somut bir başarı çıkarmak, yetkin görünmek ve boşa vakit harcamadan hedefe ulaşmak benim için çok önemlidir.",
+        analogy: "Benzetme: Yalnızca koşmaktan keyif alan biri değil, kronometreye bakıp derecesini her seferinde geliştirmek isteyen bir atlet gibi."
+      },
+      {
+        id: "M4", type: 4, kind: "arzu",
+        prompt: "Sıradan ve yüzeysel kalmak bana ağır gelir; yaptığım işin ve yaşadığım hayatın bana özgü bir anlamı, derinliği ve ruhu olsun isterim.",
+        analogy: "Benzetme: Herkeste bulunan fabrikasyon bir eşya yerine, kusuru olsa da hikâyesi ve karakteri olan el yapımı bir parçayı seçen biri gibi."
+      },
+      {
+        id: "M5", type: 5, kind: "arzu",
+        prompt: "Bir konuyu yarım yamalak bilmek beni rahatsız eder; harekete geçmeden önce arka planını iyice araştırıp kendi başıma kavrayabilecek kadar hakim olmak isterim.",
+        analogy: "Benzetme: Denize hemen atlamak yerine önce akıntıyı, derinliği ve haritayı iyice inceleyip ancak hazır hissedince giren bir kaptan gibi."
+      },
+
+      // SAYFA 4 (S15-S19: Tip 6, 7, 8, 9 Motivasyon + Tip 1 Korku)
+      {
+        id: "M6", type: 6, kind: "arzu",
+        prompt: "Yeni bir işe veya karara girerken aklım doğal olarak 'ya şu ters giderse?' senaryolarını tarar; sağlam bir güvence ve B planı olmadan rahat edemem.",
+        analogy: "Benzetme: Güneşli havada bile yola çıkarken stepneyi, hava durumunu ve yedek rotayı kontrol eden dikkatli bir sürücü gibi."
+      },
+      {
+        id: "M7", type: 7, kind: "arzu",
+        prompt: "Seçeneklerimin açık olması, yeni fikirler denemek ve sıkıcı tekdüzelikten kaçmak beni canlı tutar; tek bir dar kalıba sıkışmak beni boğar.",
+        analogy: "Benzetme: Tek bir yemeği her gün yemek yerine, menüdeki yeni tatları merak eden ve masada hep bir sonraki güzel planı kuran biri gibi."
+      },
+      {
+        id: "M8", type: 8, kind: "arzu",
+        prompt: "Kendi hayatımın ve kararlarımın dizginlerini elimde tutmak isterim; haksızlık gördüğümde veya biri bana baskı kurmaya kalktığında geri adım atmam.",
+        analogy: "Benzetme: Yolcu koltuğunda tedirgin oturmaktansa direksiyona geçip sorumluluğu üstlenmeyi seçen, sevdiklerini de arkasına alıp koruyan biri gibi."
+      },
+      {
+        id: "M9", type: 9, kind: "arzu",
+        prompt: "İç huzurumu ve çevremle uyumumu korumak benim için çok kıymetlidir; gereksiz gerginlik çıkmasın diye çoğu zaman kendi isteğimi ikinci plana atabilirim.",
+        analogy: "Benzetme: İki kişi tartışırken ikisinin de haklı yanını görüp ortamı sakinleştiren, ama sonunda 'peki sen ne istiyorsun?' dendiğinde bir an duraksayan biri gibi."
+      },
+      {
+        id: "F1", type: 1, kind: "korku",
+        prompt: "Yanlış, kusurlu veya sorumsuz biri olarak görülmekten derinden çekinirim; hata yaptığımda içimdeki eleştirmen başkalarından çok daha sert konuşur.",
+        analogy: "Benzetme: İş bitse bile kafasının içinde sürekli kırmızı kalemle not veren bir denetçi taşıyor gibi hissetmek."
+      },
+
+      // SAYFA 5 (S20-S24: Tip 2, 3, 4, 5, 6 — Korku)
+      {
+        id: "F2", type: 2, kind: "korku",
+        prompt: "İnsanlar için önemsiz kalmaktan, sevilmemekten veya verdiğim emeğin karşılıksız/takdirsiz kalmasından derinden incinirim.",
+        analogy: "Benzetme: Herkesin yükünü gönüllü taşıyıp bir gün kendi ihtiyacın olduğunda kimsenin bunu fark etmemesi fikrinin içini sızlatması gibi."
+      },
+      {
+        id: "F3", type: 3, kind: "korku",
+        prompt: "Başarısız olmak, geride kalmak ya da hiçbir şey üretememiş sıradan biri gibi görünmek beni ciddi biçimde rahatsız eder.",
+        analogy: "Benzetme: Bir şey başarmadığın, sadece dinlendiğin bir günün sonunda bile içinde 'bugün boş geçti' diyen bir huzursuzluk duymak gibi."
+      },
+      {
+        id: "F4", type: 4, kind: "korku",
+        prompt: "Diğer insanlarda kolayca bulunan bir bütünlük veya aidiyetin bende eksik kaldığını, zaman zaman kimsenin beni tam olarak anlamadığını hissederim.",
+        analogy: "Benzetme: Herkesin aynı dilde rahatça konuştuğu bir davette, kendi dilini ve derinliğini tam anlatamadığını hissetmek gibi."
+      },
+      {
+        id: "F5", type: 5, kind: "korku",
+        prompt: "İnsanların benden fazla zaman, enerji veya duygusal karşılık beklemesi beni çabuk tüketir; yetersiz yakalanmamak için kendimi geri çekip hazırlık yapmak isterim.",
+        analogy: "Benzetme: Telefonun pilinin %15'e düştüğünü görüp gereksiz her uygulamayı kapatarak enerjisini korumaya alan biri gibi."
+      },
+      {
+        id: "F6", type: 6, kind: "korku",
+        prompt: "Güvendiğim dayanağı kaybetmekten veya yanlış kişiye/plana güvenip ortada kalmaktan çekinirim; bu yüzden birine tam güvenene kadar içten içe test ederim.",
+        analogy: "Benzetme: Köprüden geçmeden önce hem halatlarına bakıp hem de 'bunu daha önce kimler geçti?' diye sormadan rahat edememek gibi."
+      },
+
+      // SAYFA 6 (S25-S27: Tip 7, 8, 9 — Korku)
+      {
+        id: "F7", type: 7, kind: "korku",
+        prompt: "Sıkıntı, acı veya kısıtlanmışlık içinde uzun süre kalmak bana tahammül edilmez gelir; böyle anlarda zihnim hemen dikkatimi dağıtacak yeni bir plan veya heyecan arar.",
+        analogy: "Benzetme: Oda havasız kaldığında orada oturup beklemek yerine hemen pencere açıp dışarıya, başka bir yere çıkmak isteyen biri gibi."
+      },
+      {
+        id: "F8", type: 8, kind: "korku",
+        prompt: "Birinin beni yönetmeye, manipüle etmeye veya zayıf anımdan vurmaya çalışması tahammül edemediğim bir durumdur; zayıf görünmekten hoşlanmam.",
+        analogy: "Benzetme: Kale kapısını sonuna kadar açık bırakmak yerine, güvenini kazanmamış kimseyi içeri sokmayan güçlü bir duvar örmek gibi."
+      },
+      {
+        id: "F9", type: 9, kind: "korku",
+        prompt: "Sevdiklerimle kopmaktan, ortamın bozulmasından veya büyük bir çatışmanın ortasında kalmaktan kaçınırım; zor konuşmaları ve beni gerecek işleri ertelemeye yatkınım.",
+        analogy: "Benzetme: Evde bir sorun çıktığında hemen tartışma açmak yerine 'şimdi tadımız kaçmasın, sonra bakarız' deyip sessizce geçiştirmek gibi."
+      }
+    ];
+
+    const SCALE = [
+      { value: 0, label: "Hiç ben değilim" },
+      { value: 1, label: "Pek ben değilim" },
+      { value: 3, label: "Oldukça benim" },
+      { value: 5, label: "Tam benim" }
+    ];
+
+    // 6 Sayfa düzeni:
+    // Sayfa 0: T1-T5 (5 soru)
+    // Sayfa 1: T6-T9 (4 soru)
+    // Sayfa 2: M1-M5 (5 soru)
+    // Sayfa 3: M6-F1 (5 soru)
+    // Sayfa 4: F2-F6 (5 soru)
+    // Sayfa 5: F7-F9 (3 soru)
+    const PAGES = [
+      {
+        title: "Bölüm 1 — İlk Tepkin ve Sosyal Duruşun (1/2)",
+        desc: "Aşağıdaki 5 sahnede sana en doğal gelen tek seçeneği (A, B veya C) işaretle.",
+        kind: "tri",
+        items: TRI_QUESTIONS.slice(0, 5)
+      },
+      {
+        title: "Bölüm 1 — Sorun Karşısındaki Tepkin (2/2)",
+        desc: "İşler ters gittiğinde veya karar aşamasında nasıl davrandığına bakıyoruz.",
+        kind: "tri",
+        items: TRI_QUESTIONS.slice(5, 9)
+      },
+      {
+        title: "Bölüm 2 — Seni İleri İten Asıl Motivasyon (1/2)",
+        desc: "Her ifadenin altındaki benzetmeyi oku ve sana ne kadar uyduğunu işaretle.",
+        kind: "scale",
+        items: TYPE_QUESTIONS.slice(0, 5)
+      },
+      {
+        title: "Bölüm 2 — Motivasyon ve İç Frenler (2/2)",
+        desc: "Kendini zorlamadan, hayatının geneline bakarak işaretle.",
+        kind: "scale",
+        items: TYPE_QUESTIONS.slice(5, 10)
+      },
+      {
+        title: "Bölüm 3 — Kaçındığın Durumlar (1/2)",
+        desc: "Enneagram'da asıl ipucu, neyden kaçınmaya çalıştığımızda gizlidir.",
+        kind: "scale",
+        items: TYPE_QUESTIONS.slice(10, 15)
+      },
+      {
+        title: "Bölüm 3 — Kaçındığın Durumlar (2/2)",
+        desc: "Son 3 soru. Bitirince en yakın iki profilin iç sesini karşılaştırıp sonucunu netleştireceğiz.",
+        kind: "scale",
+        items: TYPE_QUESTIONS.slice(15, 18)
+      }
+    ];
+
+    // Riso-Hudson (The Enneagram Institute) resmi 9 tip verileri
+    const TYPES = {
+      1: {
+        name: "Mükemmeliyetçi / Düzenleyici",
+        center: "İçgüdü Merkezi (8-9-1)",
+        horney: "Görev / Uyumlu Stil (1-2-6)",
+        harmonic: "Yetkinlik / Akılcı Tepki (1-3-5)",
+        neighbors: [9, 2],
+        stress: 4,
+        growth: 7,
+        desire: "İyi, dürüst, tutarlı ve doğru olanı yapan bir insan olmak; çevresini ve işini daha iyi hale getirmek.",
+        fear: "Kusurlu, hatalı, yozlaşmış veya 'kötü / yetersiz' olmak.",
+        summary: "İlkeli, düzenli ve yüksek standartlı. Yanlışı ve eksiği hemen görür; hem kendisinden hem çevresinden dürüstlük ve özen bekler.",
+        innerVoice: "İçimdeki pusula hep 'bunun daha doğru, daha temiz bir yolu var' der. Bir şeyi baştan savma bırakmak içimi kemirir; önce görev ve doğruluk gelir.",
+        stressText: "Baskı altında Tip 4'ün zorlayıcı tarafına kayar: kendini anlaşılmamış, huysuz, duygusal olarak bunalmış ve aşırı öz-eleştirel hissedebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 7'nin sağlıklı tarafına açılır: katılığı gevşer, daha neşeli, meraklı, esnek ve anın tadını çıkaran bir hale gelir."
+      },
+      2: {
+        name: "Yardımsever",
+        center: "Duygu Merkezi (2-3-4)",
+        horney: "Görev / Uyumlu Stil (1-2-6)",
+        harmonic: "Pozitif Bakış (2-7-9)",
+        neighbors: [1, 3],
+        stress: 8,
+        growth: 4,
+        desire: "Sevilmek, takdir edilmek ve yakınları için gerçekten değerli olmak.",
+        fear: "İstenmemek, sevilmeye layık olmamak veya gereksiz görülmek.",
+        summary: "Sıcak, ilgili ve insan odaklı. Karşı tarafın ihtiyacını çabuk sezer; bağ kurarak ve destek olarak kendini değerli hisseder.",
+        innerVoice: "İnsanlara faydalı olmak ve aramızdaki bağı sıcak tutmak bana doğal gelir; ama kendi ihtiyacımı söylemekte zorlanırım ve emeğim görülmezse içten içe kırılırım.",
+        stressText: "Baskı altında Tip 8'in zorlayıcı tarafına kayar: uzun süre sustuktan sonra aniden sertleşip kontrolcü, öfkeli ve suçlayıcı bir tona geçebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 4'ün sağlıklı tarafına açılır: başkalarını memnun etme baskısından çıkıp kendi gerçek duygularını ve sınırlarını dürüstçe tanır."
+      },
+      3: {
+        name: "Başarı Odaklı",
+        center: "Duygu Merkezi (2-3-4)",
+        horney: "İddialı / İleri Stil (3-7-8)",
+        harmonic: "Yetkinlik / Akılcı Tepki (1-3-5)",
+        neighbors: [2, 4],
+        stress: 9,
+        growth: 6,
+        desire: "Değerli, yetkin, başarılı ve saygı duyulan biri olmak.",
+        fear: "Değersiz olmak, başarısız kalmak veya hiçbir işe yaramamak.",
+        summary: "Hedef odaklı, uyumlu ve sonuç üretici. Ortamın ne beklediğini hızla okur, verimli çalışır ve somut başarıya odaklanır.",
+        innerVoice: "Bir şeyin değeri ortaya koyduğu somut sonuçla belli olur. Boş durmak beni gerer; kendimi iyi hissetmek için ilerlediğimi ve başardığımı görmek isterim.",
+        stressText: "Baskı altında Tip 9'un zorlayıcı tarafına kayar: aşırı yorulduğunda aniden donup ilgisizleşebilir, erteleme ve uyuşukluk moduna geçebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 6'nın sağlıklı tarafına açılır: sadece kendi parlamasına değil, ekip sadakatine, güvene ve gerçek işbirliğine odaklanır."
+      },
+      4: {
+        name: "Özgün / Derinlik Arayan",
+        center: "Duygu Merkezi (2-3-4)",
+        horney: "İçine Çekilen Stil (4-5-9)",
+        harmonic: "Tepkisel / Duygusal Netlik (4-6-8)",
+        neighbors: [3, 5],
+        stress: 2,
+        growth: 1,
+        desire: "Kendini gerçekten tanımak, özgün bir kimlik ve derin anlam oluşturmak.",
+        fear: "Kendi kimliği, özgünlüğü veya kişisel önemi olmadan sıradanlaşmak.",
+        summary: "Duyarlı, içe dönük ve samimiyet arayan. Yüzeysellikten hoşlanmaz; duygularını, estetiği ve hayatın anlamını derinden yaşar.",
+        innerVoice: "Sadece 'işi halletmek' yetmez; yaptığım şeyin benim ruhumla ve hakikatimle uyuşması gerekir. Çoğu zaman başkalarında kolayca olan bir şeyin bende eksik kaldığını hissederim.",
+        stressText: "Baskı altında Tip 2'nin zorlayıcı tarafına kayar: geri çekilmek yerine fazla tutunmacı, onay arayan ve ilişkiye aşırı bağımlı hale gelebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 1'in sağlıklı tarafına açılır: ruh halini beklemeden disiplinli, nesnel ve düzenli biçimde fikrini somut ürüne dönüştürür."
+      },
+      5: {
+        name: "Araştırmacı / Gözlemci",
+        center: "Zihin Merkezi (5-6-7)",
+        horney: "İçine Çekilen Stil (4-5-9)",
+        harmonic: "Yetkinlik / Akılcı Tepki (1-3-5)",
+        neighbors: [4, 6],
+        stress: 7,
+        growth: 8,
+        desire: "Yetkin, bilgili, kendi kendine yeten ve dünyanın nasıl işlediğini anlayan biri olmak.",
+        fear: "Çaresiz, yetersiz, bilgisiz kalmak veya dış dünyanın talepleri altında ezilmek.",
+        summary: "Meraklı, bağımsız ve derinlemesine düşünen. Enerjisini ve özel alanını korur; acele etmek yerine önce konuyu tam kavramak ister.",
+        innerVoice: "Kendi alanım ve zamanım olmadan tükenirim. Bir işe girmeden önce iyice anlayıp hakim olmak isterim; hazırlıksız yakalanmaktan ve bağımlı olmaktan kaçınırım.",
+        stressText: "Baskı altında Tip 7'nin zorlayıcı tarafına kayar: derin odaklanmasını kaybedip dağınık, huzursuz ve bir fikirden diğerine atlayan bir hale bürünebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 8'in sağlıklı tarafına açılır: yalnızca gözlemlemekten çıkıp kararlı, özgüvenli ve sahada aktif rol alan birine dönüşür."
+      },
+      6: {
+        name: "Sadık / Tedbirli",
+        center: "Zihin Merkezi (5-6-7)",
+        horney: "Görev / Uyumlu Stil (1-2-6)",
+        harmonic: "Tepkisel / Duygusal Netlik (4-6-8)",
+        neighbors: [5, 7],
+        stress: 3,
+        growth: 9,
+        desire: "Güvenlik, sağlam destek ve öngörülebilir bir zemin bulmak.",
+        fear: "Desteksiz, rehbersiz ve güvencesiz kalarak tehlikeye açık düşmek.",
+        summary: "Sorumluluk sahibi, sadık ve riskleri erken gören. Olası aksaklıkları önceden hesaplar; güvendiği insanlara ve değerlere sıkıca bağlıdır.",
+        innerVoice: "İyi niyet yetmez, riskleri önceden görmek gerekir. 'Ya ters giderse?' diye düşünmem kötümserlikten değil, kendimi ve sevdiklerimi korumak içindir.",
+        stressText: "Baskı altında Tip 3'ün zorlayıcı tarafına kayar: kaygısını örtmek için aşırı rekabetçi, telaşlı, savunmacı ve sürekli kendini kanıtlama derdine düşebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 9'un sağlıklı tarafına açılır: sürekli alarmda olmayı bırakır, kendi iç sesine ve hayata daha sakin bir güven duyar."
+      },
+      7: {
+        name: "Hevesli / Kaşif",
+        center: "Zihin Merkezi (5-6-7)",
+        horney: "İddialı / İleri Stil (3-7-8)",
+        harmonic: "Pozitif Bakış (2-7-9)",
+        neighbors: [6, 8],
+        stress: 1,
+        growth: 5,
+        desire: "Özgür, mutlu, tatmin olmuş ve yeni olasılıklara açık olmak.",
+        fear: "Mahrum kalmak, sıkışıp kalmak veya uzun süreli acı ve can sıkıntısı yaşamak.",
+        summary: "Enerjik, yaratıcı ve çok yönlü. Yeni fikirler arasında hızla bağlantı kurar; umudu ve hareketi yüksek tutar, kısıtlanmaktan kaçar.",
+        innerVoice: "Hayatta keşfedilecek çok şey var; tek bir sıkıcı yola hapsolmak istemem. Zorluk çıktığında hızla yeni bir kapı ve umutlu bir seçenek ararım.",
+        stressText: "Baskı altında Tip 1'in zorlayıcı tarafına kayar: neşesi çekilir; aniden eleştirel, sabırsız, katı ve her kusura takılan bir ruh haline girebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 5'in sağlıklı tarafına açılır: dağılmak yerine tek bir konuya derinlemesine odaklanır, sakinleşir ve sağlam ustalık geliştirir."
+      },
+      8: {
+        name: "Meydan Okuyan / Koruyucu",
+        center: "İçgüdü Merkezi (8-9-1)",
+        horney: "İddialı / İleri Stil (3-7-8)",
+        harmonic: "Tepkisel / Duygusal Netlik (4-6-8)",
+        neighbors: [7, 9],
+        stress: 5,
+        growth: 2,
+        desire: "Kendini ve sevdiklerini korumak, kendi kaderinin kontrolünü elinde tutmak.",
+        fear: "Başkaları tarafından zarar görmek, kontrol edilmek veya çaresiz bırakılmak.",
+        summary: "Güçlü, doğrudan ve kararlı. Çatışmadan kaçmaz, lafı dolandırmaz; adaletsizlik karşısında öne çıkar ve sorumluluk alır.",
+        innerVoice: "Güçlü durmazsan ezilirsin. Kimsenin benim üzerimde haksız kontrol kurmasına izin vermem; sözüm nettir ve sevdiklerimi korurum.",
+        stressText: "Baskı altında Tip 5'in zorlayıcı tarafına kayar: saldırganlaşmak yerine aniden içine kapanıp kuşkucu, mesafeli ve gizleyici bir savunmaya geçebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 2'nin sağlıklı tarafına açılır: zırhını indirir, gücünü baskı için değil şefkatle desteklemek ve açılmak için kullanır."
+      },
+      9: {
+        name: "Barışçı / Uzlaştırıcı",
+        center: "İçgüdü Merkezi (8-9-1)",
+        horney: "İçine Çekilen Stil (4-5-9)",
+        harmonic: "Pozitif Bakış (2-7-9)",
+        neighbors: [8, 1],
+        stress: 6,
+        growth: 3,
+        desire: "İçsel dinginlik, bütünlük ve çevresiyle uyumlu bir huzur içinde olmak.",
+        fear: "Kopma, ayrılık, çatışma ve içsel/dışsal dengenin parçalanması.",
+        summary: "Sakin, kabul edici ve farklı bakış açılarını birleştiren. İnsanları rahatlatır, çatışmayı yumuşatır; ama kendi önceliğini ve zor kararları erteleyebilir.",
+        innerVoice: "Herkesin haklı bir tarafı var; gereksiz kavgaya ve gerilime gerek yok. Huzuru korumak için esnerim ama bazen bu yüzden kendi istediğimi sona bırakırım.",
+        stressText: "Baskı altında Tip 6'nın zorlayıcı tarafına kayar: normaldeki sakinliği gider; endişeli, kararsız, kuşkucu ve aşırı temkinli bir gerginliğe geçebilir.",
+        growthText: "Rahatlayıp geliştiğinde Tip 3'ün sağlıklı tarafına açılır: ertelemeyi bırakır, enerjisini toplar, kendi hedeflerine net ve kararlı biçimde sahip çıkar."
+      }
+    };
+
+    const WING_NOTES = {
+      "1w9": "Daha sakin, içine dönük ve sabırlı bir Tip 1; ilkelerini yüksek sesle değil, sessiz tutarlılıkla uygular.",
+      "1w2": "Daha insan odaklı ve sıcak bir Tip 1; düzen kurma isteğini başkalarına yardım etme çabasıyla birleştirir.",
+      "2w1": "Daha ilkeli, düzenli ve sorumluluk bilinci yüksek bir Tip 2; yardım ederken doğru olanı gözetir.",
+      "2w3": "Daha dışa dönük, enerjik ve sonuç odaklı bir Tip 2; ilişki kurarken başarı ve etki üretmeyi de önemser.",
+      "3w2": "Daha sıcak, iletişimci ve insan ilişkilerinde güçlü bir Tip 3; başarıyı insanlarla bağ kurarak büyütür.",
+      "3w4": "Daha derin, özgün ve iş kalitesine odaklı bir Tip 3; yalnızca sonuç değil, anlam ve zarafet de arar.",
+      "4w3": "Daha dışa açılabilen, üretken ve görünür olmayı önemseyen bir Tip 4; özgünlüğünü somut başarıya dökebilir.",
+      "4w5": "Daha içe dönük, gözlemci ve bağımsız bir Tip 4; derin duygularını keskin bir zihinsel merakla birleştirir.",
+      "5w4": "Daha yaratıcı, sezgisel ve duygusal derinliği yüksek bir Tip 5; analizi özgün bakışla harmanlar.",
+      "5w6": "Daha sistemli, pratik ve tedbirli bir Tip 5; bilgiyi sağlam çözüm ve güvenlik üretmek için kullanır.",
+      "6w5": "Daha bağımsız, çözümleyici ve sakin bir Tip 6; güvenliği insanlardan çok bilgi ve hazırlıkla kurar.",
+      "6w7": "Daha sosyal, esprili ve hareketli bir Tip 6; tedbirli yapısını merak ve insan sıcaklığıyla dengeler.",
+      "7w6": "Daha sadık, sorumluluk duygusu güçlü ve ekip odaklı bir Tip 7; yeni fikirleri güven ilişkisiyle besler.",
+      "7w8": "Daha cesur, kararlı ve girişimci bir Tip 7; heyecanlı fikirleri hızlı eyleme ve sonuca çevirir.",
+      "8w7": "Daha enerjik, hızlı ve fırsat odaklı bir Tip 8; gücünü yeni girişimler ve geniş hedefler için kullanır.",
+      "8w9": "Daha sakin, sabırlı ve ölçülü bir Tip 8; gücünü gürültüyle değil, soğukkanlı ve sarsılmaz bir duruşla gösterir.",
+      "9w8": "Daha sağlam duruşlu, gerektiğinde sınır koyabilen ve pratik bir Tip 9; huzurunu korurken özgüvenle hareket eder.",
+      "9w1": "Daha düzenli, ilkeli ve özenli bir Tip 9; sakin yapısını doğru olanı yapma hassasiyetiyle birleştirir."
+    };
+
+    const TOTAL_Q = TRI_QUESTIONS.length + TYPE_QUESTIONS.length; // 27
+    let page = 0;
+    const triAnswers = {}; // id -> optionIndex (0,1,2)
+    const scaleAnswers = {}; // id -> value (0,1,3,5)
+    let computedScores = null;
+    let chosenPrimary = null;
+
+    const $ = id => document.getElementById(id);
+
+    function answeredCount() {
+      return Object.keys(triAnswers).length + Object.keys(scaleAnswers).length;
+    }
+
+    function updateProgress() {
+      const done = answeredCount();
+      const pct = Math.round((done / TOTAL_Q) * 100);
+      $("badge").textContent = `${done} / ${TOTAL_Q} yanıtlandı`;
+      $("pct-ind").textContent = `%${pct} tamamlandı`;
+      $("bar-fill").style.width = `${pct}%`;
+    }
+
+    function renderDots() {
+      const el = $("dots");
+      el.innerHTML = "";
+      for (let i = 0; i < PAGES.length; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === page ? " active" : "");
+        el.appendChild(d);
+      }
+    }
+
+    function questionGlobalNumber(pageIdx, localIdx) {
+      let n = 0;
+      for (let i = 0; i < pageIdx; i++) n += PAGES[i].items.length;
+      return n + localIdx + 1;
+    }
+
+    function renderPage(highlightMissing = false) {
+      const p = PAGES[page];
+      $("page-ind").textContent = `Sayfa ${page + 1} / ${PAGES.length}`;
+      $("stage-title").textContent = p.title;
+      $("stage-desc").textContent = p.desc;
+      $("btn-prev").disabled = page === 0;
+      $("btn-next").textContent = page === PAGES.length - 1 ? "Son Doğrulamaya Geç" : "Sonraki";
+      $("missing-alert").classList.remove("show");
+
+      const list = $("q-list");
+      list.innerHTML = "";
+
+      p.items.forEach((q, idx) => {
+        const gNum = questionGlobalNumber(page, idx);
+        const isAnswered = p.kind === "tri" ? triAnswers[q.id] !== undefined : scaleAnswers[q.id] !== undefined;
+
+        const card = document.createElement("div");
+        card.className = "card" + (highlightMissing && !isAnswered ? " missing" : "");
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-num">${gNum}</span>
+            <p class="q-text">${q.prompt}</p>
+          </div>
+          <div class="analogy"><strong>${q.analogy.split(":")[0]}:</strong>${q.analogy.slice(q.analogy.indexOf(":") + 1)}</div>
+        `;
+
+        if (p.kind === "tri") {
+          const wrap = document.createElement("div");
+          wrap.className = "tri-choices";
+          wrap.setAttribute("role", "radiogroup");
+          q.options.forEach((opt, optIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tri-btn";
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", triAnswers[q.id] === optIdx ? "true" : "false");
+            btn.innerHTML = `
+              <span class="tri-key">${opt.key}</span>
+              <span>
+                <span class="tri-main">${opt.main}</span>
+                <span class="tri-sub">${opt.sub}</span>
+              </span>
+            `;
+            btn.addEventListener("click", () => {
+              triAnswers[q.id] = optIdx;
+              card.classList.remove("missing");
+              $("missing-alert").classList.remove("show");
+              wrap.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", "false"));
+              btn.setAttribute("aria-checked", "true");
+              updateProgress();
+            });
+            wrap.appendChild(btn);
+          });
+          card.appendChild(wrap);
+        } else {
+          const row = document.createElement("div");
+          row.className = "scale-opts";
+          row.setAttribute("role", "radiogroup");
+          SCALE.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "scale-btn";
+            btn.textContent = opt.label;
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", scaleAnswers[q.id] === opt.value ? "true" : "false");
+            btn.addEventListener("click", () => {
+              scaleAnswers[q.id] = opt.value;
+              card.classList.remove("missing");
+              $("missing-alert").classList.remove("show");
+              row.querySelectorAll("button").forEach((b, bIdx) => {
+                b.setAttribute("aria-checked", SCALE[bIdx].value === opt.value ? "true" : "false");
+              });
+              updateProgress();
+            });
+            row.appendChild(btn);
+          });
+          card.appendChild(row);
+        }
+
+        list.appendChild(card);
+      });
+
+      renderDots();
+      updateProgress();
+    }
+
+    function calculateScores() {
+      // Maksimum teorik puan her tip için:
+      // Aşama 1: 9 soru x 1.5 puan (3 eksenin her birinden en fazla 3 soru x 1.5 = 13.5 puan)
+      // Aşama 2: 2 soru x 5 puan = 10 puan
+      // Toplam maks = 23.5 puan (dengeli: %57 yapısal eksen + %43 doğrudan temel korku/arzu)
+      const scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+
+      TRI_QUESTIONS.forEach(q => {
+        const chosenIdx = triAnswers[q.id];
+        if (chosenIdx !== undefined) {
+          q.options[chosenIdx].types.forEach(t => { scores[t] += 1.5; });
+        }
+      });
+
+      TYPE_QUESTIONS.forEach(q => {
+        const val = scaleAnswers[q.id] ?? 0;
+        scores[q.type] += val;
+      });
+
+      return scores;
+    }
+
+    function openVerifyStep() {
+      computedScores = calculateScores();
+      const sorted = Object.entries(computedScores)
+        .map(([t, s]) => ({ type: Number(t), score: s }))
+        .sort((a, b) => b.score - a.score);
+
+      const topTwo = [sorted[0].type, sorted[1].type];
+
+      $("quiz-view").classList.add("hidden");
+      $("verify-view").classList.remove("hidden");
+
+      const wrap = $("verify-cards");
+      wrap.innerHTML = "";
+      topTwo.forEach((t, idx) => {
+        const info = TYPES[t];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "verify-card";
+        btn.innerHTML = `
+          <span class="v-sub">${idx === 0 ? "En yüksek puanlı aday" : "En yakın ikinci aday"}</span>
+          <span class="v-head">Tip ${t} — ${info.name}</span>
+          <span class="v-body">"${info.innerVoice}"</span>
+          <span class="v-meta"><strong>Temel arzu:</strong> ${info.desire}</span>
+          <span class="v-meta"><strong>Kaçındığı korku:</strong> ${info.fear}</span>
+        `;
+        btn.addEventListener("click", () => {
+          chosenPrimary = t;
+          showResults(t, computedScores, sorted);
+        });
+        wrap.appendChild(btn);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showResults(primary, scores, sorted) {
+      const info = TYPES[primary];
+      const [n1, n2] = info.neighbors;
+      const wing = scores[n1] >= scores[n2] ? n1 : n2;
+      const wingCode = `${primary}w${wing}`;
+
+      $("verify-view").classList.add("hidden");
+      $("result-view").classList.remove("hidden");
+
+      $("res-center").textContent = info.center;
+      $("res-horney").textContent = info.horney;
+      $("res-harmonic").textContent = info.harmonic;
+      $("res-code").textContent = `Tip ${wingCode}`;
+      $("res-title").textContent = info.name;
+      $("res-summary").textContent = info.summary;
+
+      $("res-desire").textContent = info.desire;
+      $("res-fear").textContent = info.fear;
+
+      $("res-stress-head").textContent = `Stres Yönü: Tip ${info.stress} (${TYPES[info.stress].name})`;
+      $("res-stress-desc").textContent = info.stressText;
+
+      $("res-growth-head").textContent = `Gelişim / Rahatlama Yönü: Tip ${info.growth} (${TYPES[info.growth].name})`;
+      $("res-growth-desc").textContent = info.growthText;
+
+      $("res-wing-head").textContent = `Baskın Kanadın: ${wingCode} (Tip ${wing} — ${TYPES[wing].name} etkisi)`;
+      $("res-wing-desc").textContent = WING_NOTES[wingCode];
+
+      // 9 Tip çubukları
+      const maxVal = Math.max(...Object.values(scores), 1);
+      const bars = $("all-scores");
+      bars.innerHTML = "";
+      sorted.forEach(item => {
+        const pct = Math.round((item.score / 23.5) * 100);
+        const barW = Math.max(4, Math.round((item.score / maxVal) * 100));
+        const cls = item.type === primary ? "top" : (item.type === wing ? "wing" : "");
+        const row = document.createElement("div");
+        row.className = "score-row";
+        row.innerHTML = `
+          <span style="font-weight:${item.type === primary ? 700 : 500};">Tip ${item.type} · ${TYPES[item.type].name.split(" /")[0]}</span>
+          <div class="score-bar"><div class="score-bar-in ${cls}" style="width:${barW}%;"></div></div>
+          <span style="text-align:right; font-variant-numeric:tabular-nums; color:#475569;">%${pct}</span>
+        `;
+        bars.appendChild(row);
+      });
+
+      const top3 = sorted.slice(0, 3).map(x => `Tip ${x.type} (%${Math.round((x.score / 23.5) * 100)})`).join(", ");
+      $("res-plain").value = [
+        `Enneagram Sonucum: Tip ${wingCode} (${info.name})`,
+        `Merkez: ${info.center}`,
+        `Sosyal Stil: ${info.horney} | Sorun Tepkisi: ${info.harmonic}`,
+        `Temel Arzu: ${info.desire}`,
+        `Temel Korku: ${info.fear}`,
+        `Stres Yönü: Tip ${info.stress} | Gelişim Yönü: Tip ${info.growth}`,
+        `En Yüksek 3 Puan: ${top3}`
+      ].join("\n");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("btn-prev").addEventListener("click", () => {
+      if (page > 0) { page--; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    $("btn-next").addEventListener("click", () => {
+      const p = PAGES[page];
+      const hasMissing = p.items.some(q => p.kind === "tri" ? triAnswers[q.id] === undefined : scaleAnswers[q.id] === undefined);
+      if (hasMissing) {
+        renderPage(true);
+        $("missing-alert").classList.add("show");
+        return;
+      }
+      if (page < PAGES.length - 1) { page++; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else openVerifyStep();
+    });
+
+    $("btn-back-to-quiz").addEventListener("click", () => {
+      $("verify-view").classList.add("hidden");
+      $("quiz-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    $("btn-copy").addEventListener("click", async () => {
+      const txt = $("res-plain").value;
+      try { await navigator.clipboard.writeText(txt); }
+      catch (e) { $("res-plain").select(); document.execCommand("copy"); }
+      $("copy-ok").classList.add("show");
+      setTimeout(() => $("copy-ok").classList.remove("show"), 4000);
+    });
+
+    $("btn-restart").addEventListener("click", () => {
+      Object.keys(triAnswers).forEach(k => delete triAnswers[k]);
+      Object.keys(scaleAnswers).forEach(k => delete scaleAnswers[k]);
+      page = 0;
+      $("result-view").classList.add("hidden");
+      $("verify-view").classList.add("hidden");
+      $("quiz-view").classList.remove("hidden");
+      renderPage(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderPage(false);
+  </script>
+</body>
+</html>

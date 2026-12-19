@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Deniz'in Tarz Keşfi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #f5f3ff 0%, #faf8ff 55%, #f8fafc 100%);
+      color: #1e1b4b;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .hero {
+      background: #ffffff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 22px rgba(109, 40, 217, 0.06);
+    }
+    .hero-left { display: flex; align-items: center; gap: 14px; }
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #ede9fe;
+      color: #6d28d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; color: #4c1d95; letter-spacing: -0.01em; }
+    .sub { margin: 3px 0 0; font-size: 13.5px; color: #5b5575; }
+    .badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #5b5575;
+      margin-bottom: 6px;
+    }
+    .progress-row strong { color: #3b0764; }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e9e4f5;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .card {
+      background: #ffffff;
+      border: 1.5px solid #e5e1f2;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card.missing {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+    .q-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .q-text {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1e1b4b;
+      line-height: 1.4;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
+      .choices { grid-template-columns: 1fr; }
+    }
+    .choice-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #dcd7eb;
+      background: #faf9fd;
+      color: #1e1b4b;
+      font-size: 14px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .choice-btn:hover {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .choice-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid #a78bfa;
+      color: #6d28d9;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .choice-btn[aria-checked="true"] {
+      background: #6d28d9;
+      border-color: #6d28d9;
+      color: #ffffff;
+    }
+    .choice-btn[aria-checked="true"] .choice-key {
+      border-color: #ffffff;
+      color: #6d28d9;
+    }
+    .alert {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert.show { display: block; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      appearance: none;
+      border-radius: 11px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary { background: #6d28d9; color: #ffffff; }
+    .btn-primary:hover { background: #5b21b6; }
+    .btn-secondary { background: #ffffff; color: #3b0764; border-color: #d8d0ec; }
+    .btn-secondary:hover { border-color: #6d28d9; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #d8d0ec; transition: all 0.2s; }
+    .dot.active { width: 22px; background: #6d28d9; }
+    .hidden { display: none !important; }
+
+    /* Sonuç */
+    .kid-banner {
+      background: linear-gradient(135deg, #6d28d9 0%, #db2777 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .kid-banner .k-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kid-banner h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; }
+    .kid-banner p { margin: 0; font-size: 15px; opacity: 0.96; }
+    .power-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 580px) {
+      .power-grid { grid-template-columns: 1fr; }
+    }
+    .power-card {
+      background: #ffffff;
+      border: 1.5px solid #e5e1f2;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .power-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #6d28d9; }
+    .power-card p { margin: 0; font-size: 13.5px; color: #334155; }
+    .grow-note {
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      color: #581c87;
+      margin-bottom: 16px;
+    }
+    .parent-toggle {
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      border: 1.5px dashed #a78bfa;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4c1d95;
+      cursor: pointer;
+    }
+    .parent-toggle:hover { background: #f5f3ff; }
+    .parent-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid #d8d0ec;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .parent-box h3 { margin: 0 0 10px; font-size: 15.5px; color: #1e1b4b; }
+    .parent-box ul { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #334155; }
+    .parent-box li { margin-bottom: 6px; }
+    .dim-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .dim-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f5f3ff;
+      color: #4c1d95;
+      border: 1px solid #ddd6fe;
+    }
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f8fafc;
+      color: #1e293b;
+      resize: none;
+    }
+    .copy-ok {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #15803d;
+    }
+    .copy-ok.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="icon-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Deniz'in Tarz Keşfi</h1>
+          <p class="sub">20 kısa sahne · Doğru ya da yanlış yok, seni en çok anlatan seçeneği tıkla</p>
+        </div>
+      </div>
+      <div id="badge" class="badge">0 / 20 yanıtlandı</div>
+    </header>
+
+    <main id="quiz-view">
+      <div class="progress-row">
+        <strong id="page-ind">Bölüm 1 / 4</strong>
+        <span id="pct-ind">%0 tamamlandı</span>
+      </div>
+      <div class="bar-track"><div id="bar-fill" class="bar-fill"></div></div>
+
+      <div id="q-list"></div>
+
+      <div id="missing-alert" class="alert">
+        Devam etmek için bu sayfadaki tüm soruları yanıtla. Eksik olanlar turuncu çerçeveyle işaretlendi.
+      </div>
+
+      <div class="nav">
+        <button id="btn-prev" class="btn btn-secondary" type="button">Önceki</button>
+        <div id="dots" class="dots" aria-hidden="true"></div>
+        <button id="btn-next" class="btn btn-primary" type="button">Sonraki</button>
+      </div>
+    </main>
+
+    <section id="result-view" class="hidden">
+      <div class="kid-banner">
+        <span class="k-tag">Deniz'in Bugünkü Profil Kartı</span>
+        <h2 id="kid-title"></h2>
+        <p id="kid-intro"></p>
+      </div>
+
+      <div id="power-grid" class="power-grid"></div>
+
+      <div class="grow-note">
+        <strong>Hatırlatma:</strong> Bu bir etiket ya da not değil; şu an nasıl öğrenmeyi, üretmeyi ve takım olmayı daha çok sevdiğinin küçük bir fotoğrafı. Zamanla yeni beceriler kazandıkça tercihlerin de gelişebilir.
+      </div>
+
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button id="btn-restart" class="btn btn-secondary" style="flex:1;" type="button">Tekrar Çöz</button>
+      </div>
+
+      <button id="btn-parent-toggle" class="parent-toggle" type="button">
+        Anne ve Baba İçin Öğrenme & İletişim Rehberini Göster
+      </button>
+
+      <div id="parent-box" class="parent-box hidden">
+        <h3>Anne-Baba Rehberi (MMTIC Genç Eğilimi)</h3>
+        <div id="dim-pills" class="dim-pill-row"></div>
+        <p id="parent-summary" style="margin:0 0 12px; font-size:13.5px; color:#334155;"></p>
+
+        <h3>Okul, Ders ve Projelerde Ne İşe Yarar?</h3>
+        <ul id="parent-learn"></ul>
+
+        <h3>İletişimde ve Hobilerinde Nasıl Desteklenir?</h3>
+        <ul id="parent-comm"></ul>
+
+        <h3>Paylaşmak / Karşılaştırmak İçin Özet</h3>
+        <textarea id="res-plain" rows="5" readonly></textarea>
+        <div style="margin-top:10px;">
+          <button id="btn-copy" class="btn btn-primary" style="padding:9px 15px; font-size:13px;" type="button">Anne-Baba Özetini Kopyala</button>
+        </div>
+        <div id="copy-ok" class="copy-ok">Özet kopyalandı.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // MMTIC (Murphy-Meisgeier Type Indicator for Children, 10-11 yaş) 4 boyut x 5 soru = 20 soru
+    const QUESTIONS = [
+      // Bölüm 1
+      {
+        id: 1, dim: "EI",
+        text: "Voleybol antrenmanı bitti ve biraz yoruldun. Akşamı nasıl geçirmek enerjini daha çabuk toplar?",
+        a: { text: "Kendi köşemde müzik dinleyip kartlarıma bakmak ya da el işiyle uğraşmak", code: "I" },
+        b: { text: "Arkadaşlarla biraz daha sohbet etmek ya da evde kalabalık ortamda takılmak", code: "E" }
+      },
+      {
+        id: 2, dim: "SN",
+        text: "Yeni bir el işi (bileklik, minyatür ya da kağıt tasarımı) yapacaksın. Nasıl başlarsın?",
+        a: { text: "Yapılış adımlarını sırayla takip edip örnekteki gibi tam düzgün çıkarırım", code: "S" },
+        b: { text: "Temel fikri görürüm ama renkleri ve şekli değiştirip kendi tasarımımı uydururum", code: "N" }
+      },
+      {
+        id: 3, dim: "TF",
+        text: "Voleybol maçında takım arkadaşın üst üste iki sayı kaçırdı ve morali bozuldu. İlk tepkin ne olur?",
+        a: { text: "'Hiç sorun değil, sonraki bizde!' deyip önce moralini yükseltmeye çalışırım", code: "F" },
+        b: { text: "'Biraz daha geride durursan daha rahat karşılarsın' diye oyundaki hatayı düzeltmeye odaklanırım", code: "T" }
+      },
+      {
+        id: 4, dim: "JP",
+        text: "Biriktirdiğin kartları ve el işi malzemelerini nasıl tutmak seni rahatlatır?",
+        a: { text: "Her şeyin yeri bellidir; seriye, renge ya da türe göre düzenli tutmayı severim", code: "J" },
+        b: { text: "Nerede ne olduğunu ben bilirim; ara sıra düzenlesem de çok katı bir sıraya bağlı kalmam", code: "P" }
+      },
+      {
+        id: 5, dim: "EI",
+        text: "Çok sevdiğin bir K-pop grubunun yeni klibi çıktı! İlk ne yapmak istersin?",
+        a: { text: "Hemen arkadaşlarımla konuşup sahneleri ve dansları birlikte yorumlamak", code: "E" },
+        b: { text: "Önce tek başıma sakin sakin izleyip detayları kendi kafamda sindirmek", code: "I" }
+      },
+
+      // Bölüm 2
+      {
+        id: 6, dim: "SN",
+        text: "Bir K-pop klibini veya posteri incelerken gözün en çok neye takılır?",
+        a: { text: "Klibin gizli hikâyesine, sembollere ve bana hissettirdiği farklı havaya", code: "N" },
+        b: { text: "Kıyafet detaylarına, dans hareketlerinin uyumuna, renklere ve çekim kalitesine", code: "S" }
+      },
+      {
+        id: 7, dim: "TF",
+        text: "Arkadaşlarınla ortak bir görsel proje yaparken iki farklı fikir çıktı. Karar verirken ne ağır basar?",
+        a: { text: "Hangi fikir daha mantıklı, düzenli ve güçlü görünüyorsa onu savunurum", code: "T" },
+        b: { text: "Kimsenin kırılmaması ve herkesin fikrinden bir parça olması benim için daha önemlidir", code: "F" }
+      },
+      {
+        id: 8, dim: "JP",
+        text: "Haftaya teslim edilecek güzel bir görsel okul projesi var. Genelde nasıl yaparsın?",
+        a: { text: "İlham geldikçe parça parça bakarım, teslim günü yaklaşınca hızlanıp bitiririm", code: "P" },
+        b: { text: "Erkenden planlayıp günlere bölerim, son güne kalınca rahat edemem", code: "J" }
+      },
+      {
+        id: 9, dim: "EI",
+        text: "Okulda yeni bir kulübe veya yeni bir voleybol grubuna katıldın. İlk günün nasıl geçer?",
+        a: { text: "Önce etrafı ve gruptakileri biraz gözlemlerim, ısınınca sohbete katılırım", code: "I" },
+        b: { text: "Hemen birkaç kişiyle konuşup tanışırım, hızlıca ortama karışırım", code: "E" }
+      },
+      {
+        id: 10, dim: "SN",
+        text: "Voleybolda yeni bir servis ya da pas tekniği öğreniyorsun. Hangisi sana daha çok yarar?",
+        a: { text: "Hocanın hareketi tek tek göstermesi ve benim bol bol tekrar ederek oturtmam", code: "S" },
+        b: { text: "Hareketin maç içinde hangi taktikte işe yarayacağını ve mantığını kavramak", code: "N" }
+      },
+
+      // Bölüm 3
+      {
+        id: 11, dim: "TF",
+        text: "Bir arkadaşın yeni yaptığı bir el işini gösterdi ama pek güzel olmamış. Ne dersin?",
+        a: { text: "Önce emeğini ve güzel bulduğum bir yerini över, kırmadan çok yumuşak öneri veririm", code: "F" },
+        b: { text: "Daha iyi olması için neresinin eksik olduğunu açık ama kibar bir dille söylerim", code: "T" }
+      },
+      {
+        id: 12, dim: "JP",
+        text: "Hafta sonu planın aniden değişti (beklediğin bir buluşma iptal oldu, yerine başka bir şey çıktı). Ne hissedersin?",
+        a: { text: "Önce biraz canım sıkılır, kafamda yeni planı oturtmadan rahat edemem", code: "J" },
+        b: { text: "Pek dert etmem, hatta beklenmedik yeni bir şey olduğu için hoşuma bile gidebilir", code: "P" }
+      },
+      {
+        id: 13, dim: "EI",
+        text: "Küçük el işleri veya tasarım yaparken hangi ortamı daha çok seversin?",
+        a: { text: "Yanımda bir arkadaşım varken hem sohbet edip hem birlikte üretmek", code: "E" },
+        b: { text: "Tek başıma, kendi müziğim açıkken sessizce odaklanıp yapmak", code: "I" }
+      },
+      {
+        id: 14, dim: "SN",
+        text: "Kart koleksiyonunda ya da görsel bir defterde hangisi seni daha çok heyecanlandırır?",
+        a: { text: "Kendi konseptimi, renk hikâyemi ve bambaşka yeni bir tema hayal etmek", code: "N" },
+        b: { text: "Kartların baskı kalitesi, eksiksiz seri tamamlama ve net görsel detaylar", code: "S" }
+      },
+      {
+        id: 15, dim: "TF",
+        text: "Sevdiğin bir K-pop grubunu ya da şarkıcıyı seçerken seni daha çok ne bağlar?",
+        a: { text: "Samimiyetleri, ekip içi bağları ve şarkılarının bana hissettirdiği duygu", code: "F" },
+        b: { text: "Sahne performanslarının kalitesi, yetenekleri ve işlerini ne kadar profesyonel yaptıkları", code: "T" }
+      },
+
+      // Bölüm 4
+      {
+        id: 16, dim: "JP",
+        text: "Yeni bir el işine ya da çizime başladığında hangisi seni daha iyi anlatır?",
+        a: { text: "Bir şeye başlarım ama aklıma daha güzel bir fikir gelirse yarım bırakıp yenisini de deneyebilirim", code: "P" },
+        b: { text: "Başladığım parçayı bitirip son halini görmeden diğerine geçmek istemem", code: "J" }
+      },
+      {
+        id: 17, dim: "EI",
+        text: "Okulda bir grup sunumu yapılacaksa hangi rol sana daha doğal gelir?",
+        a: { text: "Tahtaya çıkıp sınıfa anlatan ve soruları yanıtlayan kişi olmak", code: "E" },
+        b: { text: "Sunumun görsellerini, tasarımını ve içeriğini hazırlayan kişi olmak", code: "I" }
+      },
+      {
+        id: 18, dim: "SN",
+        text: "Bir kitap, dizi veya okul projesi seçerken hangisi seni daha çok çeker?",
+        a: { text: "Gerçek hayattan, somut ve gözünün önünde canlanan konular", code: "S" },
+        b: { text: "Hayal gücü isteyen, gizemli veya farklı dünyalar/olasılıklar anlatan konular", code: "N" }
+      },
+      {
+        id: 19, dim: "TF",
+        text: "Bir oyunda veya maçta kurallar konusunda anlaşmazlık çıktı. Hangisi seni daha çok rahatsız eder?",
+        a: { text: "Kuralların herkese eşit ve adil uygulanmaması", code: "T" },
+        b: { text: "Tartışma yüzünden ortamın gerilmesi ve birinin oyundan soğuması", code: "F" }
+      },
+      {
+        id: 20, dim: "JP",
+        text: "Akşam ödev ve serbest zaman dengesini nasıl kurmayı seversin?",
+        a: { text: "Önce ödevleri bitirip sonra kafam rahat şekilde K-pop'a ve el işine geçmek", code: "J" },
+        b: { text: "Önce biraz dinlenip sevdiğim şeylerle uğraşmak, sonra enerjim gelince ödeve oturmak", code: "P" }
+      }
+    ];
+
+    const KID_TITLES = {
+      ISFP: { title: "Zarif Görsel Tasarımcı", intro: "Estetik gözün çok keskin! Renkleri, görsel detayları ve el işlerini kendi özgün tarzınla birleştirmeyi seviyorsun. Sakin, samimi ve çok yaratıcısın." },
+      ESFP: { title: "Sahne Enerjisi Yüksek Yıldız", intro: "Hem takım ruhun hem görsel enerjin çok yüksek! Deneyerek, hareket ederek ve arkadaşlarınla paylaşarak parlıyorsun." },
+      INFP: { title: "Özgün Konsept Kurucu", intro: "Güçlü bir hayal dünyan ve derin bir estetik duygun var. Yaptığın her işe kendi hikâyeni ve anlamını katmayı seviyorsun." },
+      ENFP: { title: "Yaratıcı Fikir Kıvılcımı", intro: "Yeni temalar, renkler ve projeler üretmekte çok hızlısın! Hem hayal gücün hem arkadaş çevrendeki sıcak enerjin seni öne çıkarıyor." },
+      ISFJ: { title: "Özenli Koleksiyon Ustası", intro: "Detaylara gösterdiğin özen ve sadakatin çok güçlü. Hem düzenli hem de arkadaşlarına karşı çok düşünceli bir tarzın var." },
+      ESFJ: { title: "Birleştirici Takım Yıldızı", intro: "Arkadaşlarını bir arada tutmak, uyum yaratmak ve özenli projeler çıkarmak senin en doğal güçlü yanların." },
+      INFJ: { title: "Sezgili Sanat Yönetmeni", intro: "Büyük resmi ve insanların hislerini sessizce çok iyi okursun. Özgün, anlamlı ve düzenli işler ortaya koymayı seversin." },
+      ENFJ: { title: "İlham Veren Takım Lideri", intro: "İnsanları motive etmekte ve grubu ortak bir hedefte buluşturmakta çok iyisin; hem yaratıcı hem düzenlisin." },
+      ISTP: { title: "Pratik El Sanatları Ustası", intro: "Bir şeyin nasıl yapıldığını ellerinle deneyip çok çabuk çözersin. Soğukkanlı, bağımsız ve pratik zekâsı yüksek bir tarzın var." },
+      ESTP: { title: "Hızlı ve Dinamik Oyuncu", intro: "Sahada anlık karar almakta ve harekete geçmekte çok iyisin. Pratik çözümleri ve canlı tempoyu seviyorsun." },
+      INTP: { title: "Meraklı Sistem Tasarımcısı", intro: "Bir şeyin arkasındaki mantığı çözmek ve kendi özgün yöntemini kurmak hoşuna gidiyor; meraklı ve bağımsız düşünüyorsun." },
+      ENTP: { title: "Kıvrak Fikir Mucidi", intro: "Sıradan yollarla yetinmiyor, sürekli 'bunu daha farklı nasıl yaparım?' diye yeni fikirler üretiyorsun." },
+      ISTJ: { title: "Titiz ve Güvenilir Planlayıcı", intro: "Başladığın işi eksiksiz ve özenle bitirirsin. Koleksiyonda, sporda ve okulda disiplinli ve sağlam ilerlemek senin gücün." },
+      ESTJ: { title: "Düzenli Takım Kaptanı", intro: "Kuralları netleştirir, işleri sıraya koyar ve hedeflere hızlıca ulaşırsın. Sorumluluk almaktan çekinmezsin." },
+      INTJ: { title: "Stratejik Tasarım Mimarı", intro: "Önce kafanda net bir plan ve konsept kurar, sonra adım adım yüksek kalitede hayata geçirirsin." },
+      ENTJ: { title: "Kararlı Hedef Lideri", intro: "Büyük hedefleri planlamakta ve takımı harekete geçirmekte çok güçlüsün; net ve kararlı ilerlersin." }
+    };
+
+    const PAGE_SIZE = 5;
+    const TOTAL_PAGES = Math.ceil(QUESTIONS.length / PAGE_SIZE);
+    let page = 0;
+    const answers = {};
+    const $ = id => document.getElementById(id);
+
+    function updateProgress() {
+      const done = Object.keys(answers).length;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      $("badge").textContent = `${done} / ${QUESTIONS.length} yanıtlandı`;
+      $("pct-ind").textContent = `%${pct} tamamlandı`;
+      $("bar-fill").style.width = `${pct}%`;
+    }
+
+    function renderDots() {
+      const el = $("dots");
+      el.innerHTML = "";
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === page ? " active" : "");
+        el.appendChild(d);
+      }
+    }
+
+    function renderPage(highlightMissing = false) {
+      const start = page * PAGE_SIZE;
+      const slice = QUESTIONS.slice(start, start + PAGE_SIZE);
+      $("page-ind").textContent = `Bölüm ${page + 1} / ${TOTAL_PAGES}`;
+      $("btn-prev").disabled = page === 0;
+      $("btn-next").textContent = page === TOTAL_PAGES - 1 ? "Sonucu Gör" : "Sonraki";
+      $("missing-alert").classList.remove("show");
+
+      const list = $("q-list");
+      list.innerHTML = "";
+
+      slice.forEach((q, idx) => {
+        const num = start + idx + 1;
+        const chosen = answers[q.id];
+        const card = document.createElement("div");
+        card.className = "card" + (highlightMissing && !chosen ? " missing" : "");
+        card.innerHTML = `<div class="q-head"><span class="q-num">${num}</span><p class="q-text">${q.text}</p></div>`;
+
+        const choices = document.createElement("div");
+        choices.className = "choices";
+        choices.setAttribute("role", "radiogroup");
+        [
+          { key: "A", item: q.a },
+          { key: "B", item: q.b }
+        ].forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", chosen === opt.item.code ? "true" : "false");
+          btn.innerHTML = `<span class="choice-key">${opt.key}</span><span>${opt.item.text}</span>`;
+          btn.addEventListener("click", () => {
+            answers[q.id] = opt.item.code;
+            card.classList.remove("missing");
+            $("missing-alert").classList.remove("show");
+            choices.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", "false"));
+            btn.setAttribute("aria-checked", "true");
+            updateProgress();
+          });
+          choices.appendChild(btn);
+        });
+
+        card.appendChild(choices);
+        list.appendChild(card);
+      });
+
+      renderDots();
+      updateProgress();
+    }
+
+    function showResult() {
+      const dims = [
+        { key: "EI", l: "E", r: "I", lName: "Sosyal / Dışa Dönük (E)", rName: "Sakin / Kendi Alanında (I)" },
+        { key: "SN", l: "S", r: "N", lName: "Detay & Uygulama (S)", rName: "Hayal & Konsept (N)" },
+        { key: "TF", l: "T", r: "F", lName: "Mantık & Kural (T)", rName: "Empati & Uyum (F)" },
+        { key: "JP", l: "J", r: "P", lName: "Düzenli & Planlı (J)", rName: "Esnek & Akışkan (P)" }
+      ];
+
+      const res = {};
+      dims.forEach(d => {
+        const qs = QUESTIONS.filter(q => q.dim === d.key);
+        const lCount = qs.filter(q => answers[q.id] === d.l).length;
+        const winner = lCount >= 3 ? d.l : d.r;
+        const pct = Math.round(((winner === d.l ? lCount : qs.length - lCount) / qs.length) * 100);
+        res[d.key] = { ...d, winner, pct };
+      });
+
+      const code = res.EI.winner + res.SN.winner + res.TF.winner + res.JP.winner;
+      const kid = KID_TITLES[code];
+
+      $("quiz-view").classList.add("hidden");
+      $("result-view").classList.remove("hidden");
+      $("badge").textContent = "Tamamlandı";
+
+      $("kid-title").textContent = kid.title;
+      $("kid-intro").textContent = kid.intro;
+
+      const cards = [
+        {
+          h: "Enerji Tarzın",
+          p: res.EI.winner === "E"
+            ? "Takım arkadaşlarınla paylaşmak, birlikte konuşmak ve canlı ortamlarda bulunmak enerjini yükseltiyor."
+            : "Önce kendi alanına çekilip müzik dinlemek, el işiyle uğraşmak veya tek başına odaklanmak enerjini topluyor."
+        },
+        {
+          h: "Görsel ve Öğrenme Gözün",
+          p: res.SN.winner === "N"
+            ? "Detayların arkasındaki temayı, gizli hikâyeyi ve kendi özgün konseptini kurmayı seviyorsun."
+            : "Renkleri, net detayları, adım adım ustalaşmayı ve temiz, özenli sonuç çıkarmayı seviyorsun."
+        },
+        {
+          h: "Takım ve İletişim Tarzın",
+          p: res.TF.winner === "F"
+            ? "Arkadaşlarının morali, samimiyet ve kimsenin kırılmaması senin için ilk sırada."
+            : "Adil kurallar, net geri bildirim ve oyunda/projede en iyi performansı çıkarmak seni motive ediyor."
+        },
+        {
+          h: "Plan ve Üretim Ritmin",
+          p: res.JP.winner === "J"
+            ? "Koleksiyonunun, ödevinin ve planının yerli yerinde olması kafanı çok rahatlatıyor."
+            : "İlham geldikçe üretmek, yeni fikirler denemek ve katı kalıplara sıkışmamak sana daha iyi geliyor."
+        }
+      ];
+      $("power-grid").innerHTML = cards.map(c => `<div class="power-card"><h4>${c.h}</h4><p>${c.p}</p></div>`).join("");
+
+      $("dim-pills").innerHTML = dims.map(d => {
+        const r = res[d.key];
+        const label = r.winner === d.l ? d.lName : d.rName;
+        return `<span class="dim-pill">${label} · %${r.pct}</span>`;
+      }).join("");
+
+      $("parent-summary").textContent = `Güncel MMTIC eğilim kodu: ${code} (10–11 yaş, ergenlik eşiğinde geçiş dönemidir; sabit etiket değil, ders ve iletişimde yol gösterici olarak kullanın).`;
+
+      const learnTips = [];
+      if (res.SN.winner === "S") {
+        learnTips.push("Görsel ve somut örneklerle (şema, renkli not kartları, adım adım çalışma) çok hızlı öğrenir; soyut uzun anlatımlar çabuk sıkabilir.");
+      } else {
+        learnTips.push("Bir konunun önce 'neden önemli olduğunu' ve büyük resmini görmek ilgisini açar; kendi tasarımını/yorumunu katabildiği ödevlerde çok daha yüksek performans verir.");
+      }
+      if (res.JP.winner === "J") {
+        learnTips.push("Ödev ve sınav haftası için önceden küçük bir kontrol listesi yapmak onu rahatlatır; son dakika sürprizleri gereksiz stres yaratabilir.");
+      } else {
+        learnTips.push("Katı saat baskısı yerine 'akşam şu saate kadar bu iki görevi kendi seçtiğin sırayla bitir' gibi esnek çerçeveler daha iyi çalışır.");
+      }
+      $("parent-learn").innerHTML = learnTips.map(t => `<li>${t}</li>`).join("");
+
+      const commTips = [];
+      if (res.EI.winner === "I") {
+        commTips.push("Okul veya antrenman sonrası hemen uzun sorgu yerine kendi odasında/hobilerinde 20-30 dakika dinlenme alanı bırakmak sohbeti çok daha açık hale getirir.");
+      } else {
+        commTips.push("Günü anlatabileceği, K-pop ya da voleybol detaylarını hevesle paylaşabileceği aktif dinlenme zamanları bağınızı çok güçlendirir.");
+      }
+      if (res.TF.winner === "F") {
+        commTips.push("Eleştiri veya düzeltme yaparken önce emeğini ve güçlü yanını takdir etmek savunmaya geçmesini önler.");
+      } else {
+        commTips.push("Kuralları ve sınırları 'ben öyle istiyorum' yerine mantıklı gerekçesiyle konuşmak onu kolayca ikna eder.");
+      }
+      $("parent-comm").innerHTML = commTips.map(t => `<li>${t}</li>`).join("");
+
+      $("res-plain").value = [
+        `Deniz (10-11 yaş) MMTIC Tarz Keşfi Sonucu: ${code} (${kid.title})`,
+        `Enerji: ${res.EI.winner === "E" ? "Sosyal (E)" : "Kendi Alanında (I)"} (%${res.EI.pct})`,
+        `Algı: ${res.SN.winner === "S" ? "Detay & Uygulama (S)" : "Hayal & Konsept (N)"} (%${res.SN.pct})`,
+        `Karar: ${res.TF.winner === "T" ? "Mantık & Kural (T)" : "Empati & Uyum (F)"} (%${res.TF.pct})`,
+        `Ritim: ${res.JP.winner === "J" ? "Planlı (J)" : "Esnek (P)"} (%${res.JP.pct})`
+      ].join("\n");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("btn-prev").addEventListener("click", () => {
+      if (page > 0) { page--; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    $("btn-next").addEventListener("click", () => {
+      const slice = QUESTIONS.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+      if (slice.some(q => !answers[q.id])) {
+        renderPage(true);
+        $("missing-alert").classList.add("show");
+        return;
+      }
+      if (page < TOTAL_PAGES - 1) { page++; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else showResult();
+    });
+
+    $("btn-parent-toggle").addEventListener("click", () => {
+      const box = $("parent-box");
+      const hidden = box.classList.toggle("hidden");
+      $("btn-parent-toggle").textContent = hidden
+        ? "Anne ve Baba İçin Öğrenme & İletişim Rehberini Göster"
+        : "Anne ve Baba Rehberini Gizle";
+    });
+
+    $("btn-copy").addEventListener("click", async () => {
+      const txt = $("res-plain").value;
+      try { await navigator.clipboard.writeText(txt); }
+      catch (e) { $("res-plain").select(); document.execCommand("copy"); }
+      $("copy-ok").classList.add("show");
+      setTimeout(() => $("copy-ok").classList.remove("show"), 3500);
+    });
+
+    $("btn-restart").addEventListener("click", () => {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      page = 0;
+      $("result-view").classList.add("hidden");
+      $("parent-box").classList.add("hidden");
+      $("quiz-view").classList.remove("hidden");
+      renderPage(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderPage(false);
+  </script>
+</body>
+</html>

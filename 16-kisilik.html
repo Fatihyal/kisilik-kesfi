@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>16 Kişilik Testi — Somut İkilemler</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f6f8;
+      color: #18202c;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #dde2e9;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: #526071; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #dde2e9;
+      color: #526071;
+      font-variant-numeric: tabular-nums;
+    }
+    .tip {
+      background: #eef4fa;
+      border: 1px solid #cddff2;
+      color: #1e3a5f;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #526071;
+      margin-bottom: 6px;
+    }
+    .progress-row strong { color: #18202c; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e7ee;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dde2e9;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card.missing {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .q-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #edf1f7;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .q-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #18202c;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 580px) {
+      .choices { grid-template-columns: 1fr; }
+    }
+    .choice-btn {
+      appearance: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid #d5dce5;
+      background: #f8fafc;
+      color: #18202c;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .choice-btn:hover {
+      border-color: #2563eb;
+      background: #f1f6ff;
+    }
+    .choice-key {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .choice-btn[aria-checked="true"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .choice-btn[aria-checked="true"] .choice-key {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #2563eb;
+    }
+    .alert {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert.show { display: block; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      appearance: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #ffffff; color: #18202c; border-color: #cfd7e3; }
+    .btn-secondary:hover { border-color: #2563eb; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; transition: all 0.2s; }
+    .dot.active { width: 20px; background: #2563eb; }
+    .hidden { display: none !important; }
+
+    /* Sonuç ekranı */
+    .res-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #edf1f7;
+      color: #334155;
+    }
+    .code-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .code { font-size: 34px; font-weight: 800; color: #2563eb; margin: 0; letter-spacing: -0.02em; }
+    .title { font-size: 20px; font-weight: 700; color: #18202c; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; }
+    .copy-ok {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #15803d;
+    }
+    .copy-ok.show { display: block; }
+    .dim-row { margin-bottom: 14px; }
+    .dim-row:last-child { margin-bottom: 0; }
+    .dim-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .dim-win { font-weight: 700; color: #18202c; }
+    .dim-lose { color: #64748b; }
+    .dim-mid {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #edf1f7;
+      color: #475569;
+    }
+    .dim-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .dim-bar-in { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+    .dim-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #94a3b8;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #18202c; }
+    ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    .muted-p { margin: 0; font-size: 14px; color: #475569; }
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #18202c;
+      background: #f8fafc;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>16 Kişilik Testi</h1>
+        <p class="sub">25 somut ikilem · 5 boyut · Yaklaşık 3 dakika</p>
+      </div>
+      <div id="badge" class="badge">0 / 25 yanıtlandı</div>
+    </header>
+
+    <main id="quiz-view">
+      <div class="tip">
+        <strong>Nasıl yanıtlamalısın?</strong> İşteki rolünü veya "olması gerekeni" değil, kendini zorlamadan <strong>doğal halinde hangisinin daha rahat geldiğini</strong> seç. İki seçenek de olumludur; doğru ya da yanlış cevap yok.
+      </div>
+
+      <div class="progress-row">
+        <strong id="page-ind">Bölüm 1 / 5</strong>
+        <span id="pct-ind">%0 tamamlandı</span>
+      </div>
+      <div class="bar-track"><div id="bar-fill" class="bar-fill"></div></div>
+
+      <div id="q-list"></div>
+
+      <div id="missing-alert" class="alert">
+        Devam etmek için bu sayfadaki tüm soruları yanıtla. Eksik olanlar turuncu çerçeveyle gösterildi.
+      </div>
+
+      <div class="nav">
+        <button id="btn-prev" class="btn btn-secondary" type="button">Önceki</button>
+        <div id="dots" class="dots" aria-hidden="true"></div>
+        <button id="btn-next" class="btn btn-primary" type="button">Sonraki</button>
+      </div>
+    </main>
+
+    <section id="result-view" class="hidden">
+      <div class="card">
+        <div class="res-top">
+          <div>
+            <div class="tags">
+              <span id="res-group" class="tag"></span>
+              <span id="res-id-tag" class="tag"></span>
+            </div>
+            <div class="code-row">
+              <h2 id="res-code" class="code"></h2>
+              <span id="res-title" class="title"></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-copy" class="btn btn-primary btn-sm" type="button">Sonucu Kopyala</button>
+            <button id="btn-restart" class="btn btn-secondary btn-sm" type="button">Yeniden Çöz</button>
+          </div>
+        </div>
+        <p id="res-summary" style="margin: 8px 0 0; font-size: 14px;"></p>
+        <div id="copy-ok" class="copy-ok">Sonuç kopyalandı; WhatsApp'a veya sohbete yapıştırıp gönderebilirsin.</div>
+      </div>
+
+      <div class="card">
+        <h3>5 Boyut Dağılımı</h3>
+        <div id="dim-bars"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h3>Güçlü Yanlar</h3>
+          <ul id="res-str"></ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>Dikkat Edilecek Noktalar</h3>
+          <ul id="res-blind"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h3>Çalışma ve Karar Tarzı</h3>
+          <p id="res-work" class="muted-p"></p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 id="res-id-head"></h3>
+          <p id="res-id-desc" class="muted-p"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Paylaşmak İçin Özet</h3>
+        <textarea id="res-plain" rows="6" readonly></textarea>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 25 somut A/B ikilemi: 5 boyut x 5 soru (tek sayı -> eşitlik olmaz).
+    // Her soruda seçeneklerin hangi uca gittiği dengeli biçimde karıştırılmıştır.
+    const QUESTIONS = [
+      // Bölüm 1
+      {
+        id: 1, dim: "EI",
+        prompt: "Çok yoğun bir günün ardından pillerini şarj etmek için hangisi daha iyi gelir?",
+        a: { text: "Sevdiğin biriyle buluşup konuşmak, günün üstünden geçmek", code: "E" },
+        b: { text: "Tek başına sessiz bir köşede kalıp kendi dünyana çekilmek", code: "I" }
+      },
+      {
+        id: 2, dim: "NS",
+        prompt: "Hiç bilmediğin yeni bir konuyu öğrenirken önce neyi görmek istersin?",
+        a: { text: "Genel mantığını, büyük resmi ve diğer konularla bağlantısını", code: "N" },
+        b: { text: "Somut bir örneğini ve adım adım nasıl uygulandığını", code: "S" }
+      },
+      {
+        id: 3, dim: "TF",
+        prompt: "Yakın bir arkadaşın kendisi için yanlış gördüğün bir karar almak üzere. Ne yaparsın?",
+        a: { text: "Kırılma riski olsa da riskleri ve hatayı açıkça önüne koyarım", code: "T" },
+        b: { text: "Önce onu anladığımı hissettirir, incitmeden ve yumuşak şekilde uyarırım", code: "F" }
+      },
+      {
+        id: 4, dim: "JP",
+        prompt: "Hafta sonu kısa bir tatile çıkıyorsun. Hangisi seni daha çok rahatlatır?",
+        a: { text: "Nerede kalınacağı, nereye gidileceği ve kabaca programın önceden belli olması", code: "J" },
+        b: { text: "Sadece yola çıkıp o an ne eserse ona göre hareket etmek", code: "P" }
+      },
+      {
+        id: 5, dim: "AT",
+        prompt: "Önemli bir konuda hata yaptığında sonraki birkaç günün nasıl geçer?",
+        a: { text: "Dersi çıkarıp düzeltilecek şeyi yaparım, sonra konuyu kafamda kapatırım", code: "A" },
+        b: { text: "'Nasıl gözden kaçırdım' diye olayı zihnimde birkaç kez daha çeviririm", code: "T" }
+      },
+
+      // Bölüm 2
+      {
+        id: 6, dim: "EI",
+        prompt: "Aklına yeni bir fikir ya da çözüm düştüğünde nasıl ilerlersin?",
+        a: { text: "Önce kendi kafamda tartıp yazıp çizerek olgunlaştırırım, sonra paylaşırım", code: "I" },
+        b: { text: "Birileriyle sesli konuşarak, fikir alışverişi yaparken netleştiririm", code: "E" }
+      },
+      {
+        id: 7, dim: "NS",
+        prompt: "Bir sohbet seni en çok ne zaman içine çeker?",
+        a: { text: "Gerçek yaşanmış deneyimler, somut detaylar ve pratik çözümler konuşulurken", code: "S" },
+        b: { text: "'Ya şöyle olursa, ileride nereye gider' diye olasılıklar konuşulurken", code: "N" }
+      },
+      {
+        id: 8, dim: "TF",
+        prompt: "Verdiğin zor bir kararda içinin rahat etmesi için hangisi daha ağır basar?",
+        a: { text: "İlgili herkesin kendini adil ve değer verilmiş hissetmesi", code: "F" },
+        b: { text: "Kararın mantıklı, tutarlı ve verilerle savunulabilir olması", code: "T" }
+      },
+      {
+        id: 9, dim: "JP",
+        prompt: "Elinde bitmemiş üç iş varken yeni ve heyecanlı bir fırsat çıkarsa ilk eğilimin ne olur?",
+        a: { text: "Yeni fırsata hemen dalıp merakımı gidermek, diğerlerini sonra toparlamak", code: "P" },
+        b: { text: "Önce eldekileri sıraya koyup kapatmak, sonra yeni işe temiz başlamak", code: "J" }
+      },
+      {
+        id: 10, dim: "AT",
+        prompt: "Başkalarından beklemediğin bir eleştiri geldiğinde ilk tepkin hangisine daha yakındır?",
+        a: { text: "Haklılık payı olmasa bile içime oturur, uzun süre etkisini hissederim", code: "T" },
+        b: { text: "Söyleneni değerlendiririm; haklıysa alırım, değilse üstümde taşımam", code: "A" }
+      },
+
+      // Bölüm 3
+      {
+        id: 11, dim: "EI",
+        prompt: "Çoğunu tanımadığın insanların olduğu bir davette veya etkinlikte iki saat geçirmek seni nasıl etkiler?",
+        a: { text: "Yeni yüzlerle tanışmak hoşuma gider, çıktığımda enerjim yerindedir", code: "E" },
+        b: { text: "Sohbet güzel geçse bile bir süre sonra belirgin biçimde yorulurum", code: "I" }
+      },
+      {
+        id: 12, dim: "NS",
+        prompt: "Yeni bir işe veya projeye başlarken daha çok neye güvenirsin?",
+        a: { text: "Kendi sezgime, kurduğum yeni bağlantılara ve denenmemiş fikirlere", code: "N" },
+        b: { text: "Daha önce işe yaradığı kanıtlanmış yöntemlere ve elimdeki verilere", code: "S" }
+      },
+      {
+        id: 13, dim: "TF",
+        prompt: "Bir tartışmada seni daha çabuk rahatsız eden hangisidir?",
+        a: { text: "Tutarsız, temelsiz ve mantık hatası içeren savunmalar", code: "T" },
+        b: { text: "Kaba, kırıcı ve karşısındakinin halini gözetmeyen üslup", code: "F" }
+      },
+      {
+        id: 14, dim: "JP",
+        prompt: "Bir konuda karar verme sürecinde hangisi seni daha rahat hissettirir?",
+        a: { text: "Kararın kesinleşip konunun kapanması", code: "J" },
+        b: { text: "Yeni bir bilgi çıkma ihtimaline karşı seçeneklerin son ana kadar açık kalması", code: "P" }
+      },
+      {
+        id: 15, dim: "AT",
+        prompt: "Önünde belirsiz ve sonucu tam kestirilemeyen bir süreç varken ruh halin nasıldır?",
+        a: { text: "'Yolda çözeriz' deyip büyük ölçüde sakin kalırım", code: "A" },
+        b: { text: "Olası aksilikleri düşünüp tedbir alma ihtiyacıyla hafif gerginlik taşırım", code: "T" }
+      },
+
+      // Bölüm 4
+      {
+        id: 16, dim: "EI",
+        prompt: "Bir grup sohbetinde veya toplantıda doğal halin hangisine daha yakındır?",
+        a: { text: "Önce dinleyip gözlemlerim, söyleyeceğim netleşince söz alırım", code: "I" },
+        b: { text: "Düşünürken konuşurum, sohbetin akışına hızla dahil olurum", code: "E" }
+      },
+      {
+        id: 17, dim: "NS",
+        prompt: "Bir olayı veya izlediğin bir filmi birine anlatırken hangisini yapmaya yatkınsın?",
+        a: { text: "Olanları sırasıyla, somut sahneleri ve ayrıntıları atlamadan anlatırım", code: "S" },
+        b: { text: "Ana fikrini, bende bıraktığı izlenimi ve neyi çağrıştırdığını anlatırım", code: "N" }
+      },
+      {
+        id: 18, dim: "TF",
+        prompt: "Biri sana dert yanıp yaşadığı bir sorunu anlattığında ilk içgüdün nedir?",
+        a: { text: "Önce yanında durup duygusunu paylaşmak ve onu rahatlatmak", code: "F" },
+        b: { text: "Sorunun kaynağını bulup çıkabileceği somut çözüm yolları sunmak", code: "T" }
+      },
+      {
+        id: 19, dim: "JP",
+        prompt: "Teslim tarihi olan önemli bir işi genelde nasıl tamamlarsın?",
+        a: { text: "Son tarih yaklaştıkça odaklanıp yoğun bir tempoyla bitiririm", code: "P" },
+        b: { text: "Parçalara bölüp son günden önce bitirmeye çalışırım", code: "J" }
+      },
+      {
+        id: 20, dim: "AT",
+        prompt: "İyi giden, başarılı olduğun bir işten sonra aklından ilk ne geçer?",
+        a: { text: "'Güzel oldu ama şu kısmı daha da iyi olabilirdi'", code: "T" },
+        b: { text: "'Gayet iyi iş çıkardım' deyip sonuçtan memnuniyet duyarım", code: "A" }
+      },
+
+      // Bölüm 5
+      {
+        id: 21, dim: "EI",
+        prompt: "Sosyal çevren söz konusu olduğunda hangisi seni daha iyi anlatır?",
+        a: { text: "Farklı çevrelerden geniş bir tanıdık ağım olmasını ve sık görüşmeyi severim", code: "E" },
+        b: { text: "Az sayıda ama derin bağ kurduğum birkaç kişiyle görüşmek bana yeter", code: "I" }
+      },
+      {
+        id: 22, dim: "NS",
+        prompt: "Alışılmışın dışında bir çözüm gerektiğinde ilk refleksin hangisidir?",
+        a: { text: "Kalıbı kırıp baştan bambaşka bir yol tasarlamak", code: "N" },
+        b: { text: "Mevcut işleyen düzeni küçük, güvenli dokunuşlarla iyileştirmek", code: "S" }
+      },
+      {
+        id: 23, dim: "TF",
+        prompt: "Ortak bir ortamda fikir ayrılığı çıktığında hangisi sana daha doğru gelir?",
+        a: { text: "Gerilim olsa bile en doğru ve verimli seçeneğin kabul edilmesi", code: "T" },
+        b: { text: "Biraz ödün verilse bile ilişkilerin ve ortam uyumunun korunması", code: "F" }
+      },
+      {
+        id: 24, dim: "JP",
+        prompt: "Beklenmedik bir değişiklik yüzünden günün planı bozulduğunda ne hissedersin?",
+        a: { text: "Önce hafif bir rahatsızlık duyar, yeni bir düzen kurmadan rahatlayamam", code: "J" },
+        b: { text: "Pek dert etmem, hatta günün tekdüzeliği kırıldığı için hoşuma bile gider", code: "P" }
+      },
+      {
+        id: 25, dim: "AT",
+        prompt: "Zaman baskısı altında birden fazla aksaklık üst üste geldiğinde nasıl davranırsın?",
+        a: { text: "Soğukkanlılığımı korur, sırayla çözmeye odaklanırım", code: "A" },
+        b: { text: "İçten içe baskıyı yoğun hissederim, hızlanmak için kendimi daha çok zorlarım", code: "T" }
+      }
+    ];
+
+    const DIMENSIONS = [
+      { key: "EI", leftCode: "E", rightCode: "I", leftLabel: "Dışa Dönük (E)", rightLabel: "İçe Dönük (I)", color: "#2563eb" },
+      { key: "NS", leftCode: "N", rightCode: "S", leftLabel: "Sezgisel (N)", rightLabel: "Gerçekçi (S)", color: "#7c3aed" },
+      { key: "TF", leftCode: "T", rightCode: "F", leftLabel: "Mantıksal (T)", rightLabel: "Değer Odaklı (F)", color: "#0891b2" },
+      { key: "JP", leftCode: "J", rightCode: "P", leftLabel: "Planlayıcı (J)", rightLabel: "Esnek (P)", color: "#059669" },
+      { key: "AT", leftCode: "A", rightCode: "T", leftLabel: "Kendinden Emin (A)", rightLabel: "Temkinli (T)", color: "#d97706" }
+    ];
+
+    const PROFILES = {
+      INTJ: { title: "Mimar", group: "Analistler", summary: "Stratejik, bağımsız ve sistem kurucu. Olayların yüzeyinden çok uzun vadeli yapısını görür; verimsiz bulduğu düzeni baştan tasarlamaktan çekinmez.", strengths: ["Uzun vadeli strateji ve sistem kurma", "Bağımsız ve nesnel karar alma", "Karmaşık sorunları sade parçalara ayırma", "Yüksek odaklanma ve tutarlılık"], blindspots: ["Sabırsızlık ve başkalarının temposuna ayak uydurmada zorlanma", "Duygusal bağlamı ikinci plana itme", "Mükemmel planı beklerken küçük adımları geciktirme"], work: "Net hedefi olan, özerklik sunan ve zihinsel derinlik isteyen işlerde parlar. Yetkinliğe ve sonuca göre değerlendirir." },
+      INTP: { title: "Mantıkçı", group: "Analistler", summary: "Meraklı, çözümleyici ve kavram üretici. Bir şeyin sadece çalışması yetmez; neden ve nasıl çalıştığını tam olarak kavramak ister.", strengths: ["Özgün fikirler ve bağlantı kurma", "Önyargısız, mantıksal sorgulama", "Karmaşık modelleri hızla kavrama", "Değişen bilgilere esnek uyum"], blindspots: ["Kararı ve uygulamayı fazla analiz ederek erteleme", "Rutin ve tekrarlayan işlerden çabuk kopma", "Fikirleri karşı tarafa sadeleştirmeden aktarma"], work: "Araştırma, tasarım, sorun çözme ve yeni sistem geliştirme alanlarında güçlüdür. Katı kurallar yerine özgür düşünce alanı verildiğinde en yüksek verimi verir." },
+      ENTJ: { title: "Komutan", group: "Analistler", summary: "Kararlı, hedef odaklı ve yönlendirici. Kaynakları, insanları ve süreçleri ortak bir hedefe hizalamakta doğal bir hız ve netlik taşır.", strengths: ["Hızlı ve net karar alma", "Büyük hedefleri eylem planına dökme", "Zor durumlarda inisiyatif alma", "Verimsizliği anında tespit etme"], blindspots: ["Fazla doğrudan üslupla karşı tarafı savunmaya itme", "Dinlenmeden sürekli sonuç kovalamak", "Duygusal direnci sadece mantıkla aşmaya çalışmak"], work: "Liderlik, iş geliştirme, kurulum ve dönüşüm projelerinde öne çıkar. Belirsizliği hızla yapıya çevirir ve net sorumluluk dağılımı ister." },
+      ENTP: { title: "Tartışmacı", group: "Analistler", summary: "Kıvrak zekâlı, girişimci ve sınırları zorlayan. Mevcut kalıpları sorgular, farklı fikirleri çarpıştırarak yeni fırsatlar çıkarır.", strengths: ["Hızlı problem çözme ve doğaçlama", "İkna gücü ve çok yönlü bakış", "Yeni fırsatları erken görme", "Değişime ve belirsizliğe dayanıklılık"], blindspots: ["Başlatılan işleri sonuna kadar takip etmekte zorlanma", "Tartışmayı kazanmak için gereksiz uzatma", "Ayrıntı ve rutin takiplerden çabuk sıkılma"], work: "İş geliştirme, strateji, danışmanlık ve sıfırdan proje başlatma işlerinde çok etkilidir. Operasyonel takibi düzenli bir sistemle desteklediğinde etkisi katlanır." },
+      INFJ: { title: "Savunucu", group: "Diplomatlar", summary: "Derin, sezgisel ve değer odaklı. İnsanların motivasyonlarını iyi okur; anlamlı bir amaca hizmet eden işleri sessiz ama kararlı biçimde büyütür.", strengths: ["İnsanları ve ilişkileri derinlemesine anlama", "Güçlü vizyon ve anlam odaklılık", "Tutarlı ve özenli planlama", "Güven veren, sakin liderlik"], blindspots: ["Başkalarının yükünü fazla üstlenip tükenme", "Çatışmadan kaçınmak için sınır koymayı geciktirme", "Yüksek standartlar yüzünden aşırı öz eleştiri"], work: "Danışmanlık, stratejik içerik, koçluk ve toplumsal fayda barındıran işlerde parlar. Derin güven ilişkileriyle ilerler." },
+      INFP: { title: "Arabulucu", group: "Diplomatlar", summary: "Özgün, empatik ve ilkelerine bağlı. İçsel değerleriyle uyuşan işlerde olağanüstü yaratıcılık ve adanmışlık gösterir.", strengths: ["Yüksek empati ve dinleme becerisi", "Özgün ifade ve hikâye anlatımı", "Değerlerine sadakat ve samimiyet", "Farklı bakış açılarına açıklık"], blindspots: ["Eleştiriyi kişisel algılama eğilimi", "Pratik detayları ve son tarihleri erteleme", "İçine dönüp kararı uzun süre askıda bırakma"], work: "Anlam hissettiği yaratıcı, insan odaklı veya bağımsız projelerde çok verimlidir. Kendi değerleriyle çelişen ortamlarda enerjisi hızla düşer." },
+      ENFJ: { title: "Önder", group: "Diplomatlar", summary: "Sıcak, ilham verici ve birleştirici. İnsanların potansiyelini görür, ekibi veya topluluğu ortak bir hedef etrafında harekete geçirir.", strengths: ["Güçlü iletişim ve güven inşa etme", "İnsanları motive etme ve yönlendirme", "Düzenli takip ve sorumluluk bilinci", "Çatışmaları yapıcı çözüme taşıma"], blindspots: ["Herkesi memnun etmeye çalışırken kendi önceliğini unutma", "Hayır demekte zorlanma", "Olumsuz geri bildirimi gerektiğinden fazla üstlenme"], work: "Satış ilişkileri, ekip liderliği, eğitim, ortaklık kurma ve müşteri yönetiminde doğaldır." },
+      ENFP: { title: "Kampanyacı", group: "Diplomatlar", summary: "Enerjik, meraklı ve bağlantı kurucu. Yeni fikirler, insanlar ve hikâyeler arasında köprü kurar; ortama canlılık ve olasılık duygusu taşır.", strengths: ["Yüksek iletişim ve ağ kurma gücü", "Yaratıcı fikir ve yeni açılım üretme", "İnsanlarla hızlı samimiyet kurma", "Zor zamanlarda moral ve umut taşıma"], blindspots: ["Aynı anda çok fazla fikre dalıp odağı dağıtma", "Rutin idari işleri son ana bırakma", "Onay arayışıyla sınırları gevşetme"], work: "Pazarlama, iş geliştirme, topluluk kurma ve yaratıcı danışmanlıkta öne çıkar. Tek bir önceliğe odaklandığında yüksek etki üretir." },
+      ISTJ: { title: "Lojistikçi", group: "Gözcüler", summary: "Güvenilir, düzenli ve gerçekçi. Sözünün arkasında durur; kanıtlanmış yöntemlerle işleri eksiksiz ve zamanında teslim eder.", strengths: ["Yüksek sorumluluk ve dakiklik", "Detaylara hâkimiyet ve doğruluk", "Soğukkanlı, gerçekçi değerlendirme", "Sürdürülebilir sistem işletme"], blindspots: ["Alışılmışın dışındaki değişikliklere temkinli yaklaşma", "Esneklik gereken anlarda kurala fazla bağlı kalma", "Duygusal beklentileri açıkça ifade etmeme"], work: "Operasyon, mevzuat, finans, proje yönetimi ve kalite takibinde en sağlam dayanak olur. Net veriden ve takvimden beslenir." },
+      ISFJ: { title: "Savunmacı", group: "Gözcüler", summary: "Özenli, sadık ve destekleyici. Kimsenin fark etmediği ayrıntıları hatırlar, çevresindeki insanların ve işlerin aksamadan yürümesini sağlar.", strengths: ["İstikrarlı ve özenli çalışma", "Güçlü hafıza ve detay takibi", "İnsanlara karşı pratik yardımseverlik", "Sessiz ama sağlam bağlılık"], blindspots: ["Kendi emeğini yeterince görünür kılmama", "Aşırı yük alıp sınır çizmekte geç kalma", "Ani değişikliklerde gereğinden fazla kaygılanma"], work: "Müşteri ilişkileri, koordinasyon, operasyon desteği ve güvene dayalı uzun soluklu hizmetlerde değer üretir." },
+      ESTJ: { title: "Yönetici", group: "Gözcüler", summary: "Düzen kurucu, pratik ve sonuç odaklı. Dağınık işleri hızla sıraya koyar, standart belirler ve herkesin ne yapacağını netleştirir.", strengths: ["Organizasyon ve süreç yönetimi", "Doğrudan, açık ve kararlı iletişim", "Somut hedeflere disiplinli ulaşma", "Kriz anında kontrolü ele alma"], blindspots: ["Farklı çalışma biçimlerine karşı katı davranma", "İlişki boyutunu iş hızının gerisinde bırakma", "Yeni ama henüz kanıtlanmamış fikirlere mesafeli durma"], work: "Proje yönetimi, operasyon liderliği, kurumsal koordinasyon ve satış disiplini kurmada çok güçlüdür." },
+      ESFJ: { title: "Konsül", group: "Gözcüler", summary: "Sosyal, işbirlikçi ve topluluk odaklı. İnsanları bir araya getirir, uyumu gözetir ve pratik desteğiyle çevresine güven verir.", strengths: ["İlişki yönetimi ve misafirperverlik", "Takım içi uyum ve koordinasyon", "Sorumluluklarını düzenli yerine getirme", "İnsanların pratik ihtiyaçlarını sezme"], blindspots: ["Çatışmadan kaçınmak için zor konuları erteleme", "Başkalarının onayına fazla ağırlık verme", "Değişen önceliklerde duygusal yorgunluk"], work: "Müşteri başarısı, topluluk yönetimi, etkinlik ve ekip koordinasyonunda parlar." },
+      ISTP: { title: "Becerikli", group: "Kaşifler", summary: "Pratik, soğukkanlı ve çözüm odaklı. Bir sistemin nasıl çalıştığını elini taşın altına koyarak anlar; kriz anında paniklemeden çözüm üretir.", strengths: ["Anlık sorun çözme ve pratik zekâ", "Kriz anında sakinlik", "Gereksiz karmaşayı ayıklama", "Yeni araç ve teknikleri hızla kavrama"], blindspots: ["Uzun vadeli taahhüt ve rutinlerden çabuk sıkılma", "Düşüncelerini ve planını başkalarıyla paylaşmayı ihmal etme", "Aşırı teorik toplantılara sabırsızlık"], work: "Teknik kurulum, otomasyon, saha uygulaması ve somut sonuç veren işlerde çok etkilidir." },
+      ISFP: { title: "Maceracı", group: "Kaşifler", summary: "Estetik duyarlılığı yüksek, sakin ve özgür ruhlu. Anı yaşar, kendi değerlerine uygun somut ve zarif işler ortaya koymayı sever.", strengths: ["Güçlü estetik ve tasarım sezgisi", "Sakin, yargılamayan iletişim", "Esneklik ve uyum becerisi", "Uygulayarak ve deneyimleyerek öğrenme"], blindspots: ["Uzun vadeli planlamayı ve bütçe takibini erteleme", "Sert rekabet ve eleştiriden çabuk yorulma", "Kendi sınırlarını net dile getirmekte zorlanma"], work: "Tasarım, görsel üretim, deneyim odaklı hizmet ve bağımsız işlerde öne çıkar." },
+      ESTP: { title: "Girişimci", group: "Kaşifler", summary: "Hızlı, cesur ve eylem odaklı. Uzun toplantılar yerine sahaya inmeyi seçer; fırsatı anında okur ve pratik hamlelerle sonuç alır.", strengths: ["Hızlı karar ve yüksek aksiyon enerjisi", "Müzakere, satış ve ortam okuma", "Baskı altında pratik çözüm üretme", "Risk almaktan çekinmeme"], blindspots: ["Uzun vadeli etkileri yeterince hesaplamadan atılma", "Sabır ve detaylı dokümantasyon isteyen işlerden sıkılma", "Hız uğruna ince hassasiyetleri atlama"], work: "Satış, saha iş geliştirme, müzakere ve hızlı sonuç üreten fırsat işlerinde çok güçlüdür." },
+      ESFP: { title: "Eğlendirici", group: "Kaşifler", summary: "Canlı, sıcak ve pratik. İnsanlarla doğal bağ kurar, ortamın enerjisini yükseltir ve teoriden çok gerçek deneyimlerle öğrenir.", strengths: ["Yüksek iletişim ve sunum enerjisi", "İnsanları rahatlatma ve bağ kurma", "Anlık durumlara hızlı uyum", "Pratik ve canlı problem çözme"], blindspots: ["Uzun vadeli plan ve takip disiplininde zorlanma", "Zor veya çatışmalı konuşmaları öteleme", "Tek başına, uzun süreli masa başı işlerden çabuk sıkılma"], work: "Sunum, müşteri ilişkileri, etkinlik, saha iletişimi ve insan etkileşimi yüksek işlerde parlar." }
+    };
+
+    const PAGE_SIZE = 5;
+    const TOTAL_PAGES = Math.ceil(QUESTIONS.length / PAGE_SIZE);
+    let page = 0;
+    const answers = {}; // qid -> chosen code ("E"|"I"...)
+
+    const $ = id => document.getElementById(id);
+
+    function updateProgress() {
+      const done = Object.keys(answers).length;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      $("badge").textContent = `${done} / ${QUESTIONS.length} yanıtlandı`;
+      $("pct-ind").textContent = `%${pct} tamamlandı`;
+      $("bar-fill").style.width = `${pct}%`;
+    }
+
+    function renderDots() {
+      const el = $("dots");
+      el.innerHTML = "";
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === page ? " active" : "");
+        el.appendChild(d);
+      }
+    }
+
+    function renderPage(highlightMissing = false) {
+      const start = page * PAGE_SIZE;
+      const slice = QUESTIONS.slice(start, start + PAGE_SIZE);
+      $("page-ind").textContent = `Bölüm ${page + 1} / ${TOTAL_PAGES}`;
+      $("btn-prev").disabled = page === 0;
+      $("btn-next").textContent = page === TOTAL_PAGES - 1 ? "Sonucu Gör" : "Sonraki";
+      $("missing-alert").classList.remove("show");
+
+      const list = $("q-list");
+      list.innerHTML = "";
+
+      slice.forEach((q, idx) => {
+        const num = start + idx + 1;
+        const chosen = answers[q.id];
+        const card = document.createElement("div");
+        card.className = "card" + (highlightMissing && !chosen ? " missing" : "");
+        card.innerHTML = `<div class="q-head"><span class="q-num">${num}</span><p class="q-text">${q.prompt}</p></div>`;
+
+        const choices = document.createElement("div");
+        choices.className = "choices";
+        choices.setAttribute("role", "radiogroup");
+
+        [
+          { key: "A", item: q.a },
+          { key: "B", item: q.b }
+        ].forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", chosen === opt.item.code ? "true" : "false");
+          btn.innerHTML = `<span class="choice-key">${opt.key}</span><span>${opt.item.text}</span>`;
+          btn.addEventListener("click", () => {
+            answers[q.id] = opt.item.code;
+            card.classList.remove("missing");
+            $("missing-alert").classList.remove("show");
+            choices.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", "false"));
+            btn.setAttribute("aria-checked", "true");
+            updateProgress();
+          });
+          choices.appendChild(btn);
+        });
+
+        card.appendChild(choices);
+        list.appendChild(card);
+      });
+
+      renderDots();
+      updateProgress();
+    }
+
+    function showResults() {
+      const dimResults = {};
+      DIMENSIONS.forEach(d => {
+        const qs = QUESTIONS.filter(q => q.dim === d.key);
+        let leftCount = 0;
+        qs.forEach(q => {
+          if (answers[q.id] === d.leftCode) leftCount++;
+        });
+        const leftPct = Math.round((leftCount / qs.length) * 100);
+        const rightPct = 100 - leftPct;
+        const winner = leftCount > qs.length / 2 ? d.leftCode : d.rightCode;
+        const borderline = leftCount === 2 || leftCount === 3;
+        dimResults[d.key] = { ...d, leftPct, rightPct, winner, borderline };
+      });
+
+      const base = dimResults.EI.winner + dimResults.NS.winner + dimResults.TF.winner + dimResults.JP.winner;
+      const id = dimResults.AT.winner;
+      const code = `${base}-${id}`;
+      const p = PROFILES[base];
+
+      $("quiz-view").classList.add("hidden");
+      $("result-view").classList.remove("hidden");
+
+      $("res-group").textContent = p.group;
+      $("res-id-tag").textContent = id === "A" ? "Kendinden Emin (-A)" : "Temkinli / Arayışçı (-T)";
+      $("res-code").textContent = code;
+      $("res-title").textContent = p.title;
+      $("res-summary").textContent = p.summary;
+
+      const bars = $("dim-bars");
+      bars.innerHTML = "";
+      DIMENSIONS.forEach(d => {
+        const r = dimResults[d.key];
+        const leftWins = r.winner === r.leftCode;
+        const div = document.createElement("div");
+        div.className = "dim-row";
+        div.innerHTML = `
+          <div class="dim-labels">
+            <span class="${leftWins ? "dim-win" : "dim-lose"}">${r.leftLabel} · %${r.leftPct}</span>
+            ${r.borderline ? '<span class="dim-mid">Yakın eğilim</span>' : ""}
+            <span class="${!leftWins ? "dim-win" : "dim-lose"}">%${r.rightPct} · ${r.rightLabel}</span>
+          </div>
+          <div class="dim-bar">
+            <div class="dim-bar-in" style="width:${r.leftPct}%; background:${r.color};"></div>
+            <div class="dim-center"></div>
+          </div>
+        `;
+        bars.appendChild(div);
+      });
+
+      $("res-str").innerHTML = p.strengths.map(s => `<li>${s}</li>`).join("");
+      $("res-blind").innerHTML = p.blindspots.map(b => `<li>${b}</li>`).join("");
+      $("res-work").textContent = p.work;
+
+      if (id === "A") {
+        $("res-id-head").textContent = "Kimlik Eğilimi: Kendinden Emin (-A)";
+        $("res-id-desc").textContent = "Stres altında dengeni daha rahat korursun. Verdiğin kararların arkasında durur, geçmiş hatalara uzun süre takılmadan ileriye bakarsın.";
+      } else {
+        $("res-id-head").textContent = "Kimlik Eğilimi: Temkinli / Arayışçı (-T)";
+        $("res-id-desc").textContent = "Kendini geliştirme dürtün yüksektir; işleri daha iyi yapmanın yollarını sürekli arar, ayrıntıları ve riskleri erken fark edersin.";
+      }
+
+      $("res-plain").value = [
+        `16 Kişilik Testi Sonucum: ${code} (${p.title} — ${p.group})`,
+        `Enerji: %${dimResults.EI.leftPct} Dışa Dönük (E) / %${dimResults.EI.rightPct} İçe Dönük (I)`,
+        `Algı: %${dimResults.NS.leftPct} Sezgisel (N) / %${dimResults.NS.rightPct} Gerçekçi (S)`,
+        `Karar: %${dimResults.TF.leftPct} Mantıksal (T) / %${dimResults.TF.rightPct} Değer Odaklı (F)`,
+        `Yaşam: %${dimResults.JP.leftPct} Planlayıcı (J) / %${dimResults.JP.rightPct} Esnek (P)`,
+        `Kimlik: %${dimResults.AT.leftPct} Kendinden Emin (A) / %${dimResults.AT.rightPct} Temkinli (T)`
+      ].join("\n");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("btn-prev").addEventListener("click", () => {
+      if (page > 0) { page--; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    $("btn-next").addEventListener("click", () => {
+      const slice = QUESTIONS.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+      if (slice.some(q => !answers[q.id])) {
+        renderPage(true);
+        $("missing-alert").classList.add("show");
+        return;
+      }
+      if (page < TOTAL_PAGES - 1) { page++; renderPage(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else showResults();
+    });
+
+    $("btn-copy").addEventListener("click", async () => {
+      const txt = $("res-plain").value;
+      try { await navigator.clipboard.writeText(txt); }
+      catch (e) { $("res-plain").select(); document.execCommand("copy"); }
+      $("copy-ok").classList.add("show");
+      setTimeout(() => $("copy-ok").classList.remove("show"), 4000);
+    });
+
+    $("btn-restart").addEventListener("click", () => {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      page = 0;
+      $("result-view").classList.add("hidden");
+      $("quiz-view").classList.remove("hidden");
+      renderPage(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderPage(false);
+  </script>
+</body>
+</html>
